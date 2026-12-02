@@ -507,12 +507,7 @@ export function AuthScreen() {
               </div>
             )}
 
-                {error}
-
-              </div>
-
-            )}
-
+               
 
 
 
