@@ -478,36 +478,21 @@ export function AuthScreen() {
                 />
 
 
+                         {/* Forgot Password */}
+            {mode === 'login' && (
+              <div className="text-right">
+                <button
+                  type="button"
+                  onClick={handleForgotPassword}
+                  className="text-sm text-teal-600 hover:underline"
+                >
+                  Forgot Password?
+                </button>
               </div>
-
-
-           </div>
-
-
-          {/* Forgot Password */}
-          {mode === 'login' && (
-            <div className="text-right">
-              <button
-                type="button"
-                onClick={handleForgotPassword}
-                className="text-sm text-teal-600 hover:underline"
-              >
-                Forgot Password?
-              </button>
-            </div>
-           
-        
-
-
-         
-
-
-
-
+            )}
 
 
             {error && (
-
               <div className="
                 rounded-xl
                 bg-red-50
@@ -518,6 +503,9 @@ export function AuthScreen() {
                 text-sm
                 text-red-600
               ">
+                {error}
+              </div>
+            )}
 
                 {error}
 
