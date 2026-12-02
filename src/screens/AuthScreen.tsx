@@ -495,18 +495,7 @@ export function AuthScreen() {
                 Forgot Password?
               </button>
             </div>
-            {mode === 'login' && (
-  <div className="text-right">
-    <button
-      type="button"
-      onClick={handleForgotPassword}
-      className="text-sm text-teal-600 hover:underline"
-    >
-      Forgot Password?
-    </button>
-  </div>
-)}
-
+           
         
 
 
