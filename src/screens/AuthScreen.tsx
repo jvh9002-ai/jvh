@@ -495,11 +495,7 @@ export function AuthScreen() {
                 Forgot Password?
               </button>
             </div>
-          )}
-
-
-          {error && (
-{mode === 'login' && (
+            {mode === 'login' && (
   <div className="text-right">
     <button
       type="button"
@@ -511,8 +507,13 @@ export function AuthScreen() {
   </div>
 )}
 
+        
 
-{error && (
+
+         
+
+
+
 
 
 
