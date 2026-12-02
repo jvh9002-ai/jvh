@@ -476,7 +476,7 @@ export function AuthScreen() {
                     focus:outline-none
                   "
                 />
-
+</div>
 
                          {/* Forgot Password */}
             {mode === 'login' && (
