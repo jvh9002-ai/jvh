@@ -492,21 +492,20 @@ export function AuthScreen() {
             )}
 
 
-            {error && (
-              <div className="
-                rounded-xl
-                bg-red-50
-                border
-                border-red-100
-                px-4
-                py-3
-                text-sm
-                text-red-600
-              ">
-                {error}
-              </div>
-            )}
-
+           {error && (
+  <div className="
+    rounded-xl
+    bg-red-50
+    border
+    border-red-100
+    px-4
+    py-3
+    text-sm
+    text-red-600
+  ">
+    {error}
+  </div>
+)}
                
 
 
