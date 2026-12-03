@@ -65,7 +65,7 @@ export function AuthScreen() {
     setError('Password reset link sent to your email.');
   }
 };
-  const [showForgotPassword, setShowForgotPassword] = useState(false);
+ 
 
 
 
@@ -508,7 +508,7 @@ export function AuthScreen() {
 )}
                
 
-
+</div>
 
 
             <Button
