@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AppLayout } from './components/AppLayout';
 import { AuthScreen } from './screens/AuthScreen';
+import { ResetPasswordScreen } from './screens/ResetPasswordScreen';
 import { FamilySetupScreen } from './screens/FamilySetupScreen';
 import { DashboardRouter } from './screens/DashboardRouter';
 import { TasksScreen } from './screens/TasksScreen';
@@ -27,6 +28,7 @@ export default function App() {
       <Routes>
 
  <Route path="/auth" element={<AuthScreen />} />
+        <Route path="/reset-password" element={<ResetPasswordScreen />} />
 
 <Route path="/setup" element={<FamilySetupScreen />} />
 
