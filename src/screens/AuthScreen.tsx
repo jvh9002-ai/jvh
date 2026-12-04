@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Sparkles, Mail, Lock, ArrowRight } from 'lucide-react';
+import { supabase } from '@/lib/supabase';
 
 import { useAuth } from '@/context/AuthContext';
 import { Button, Spinner } from '@/components/ui';
@@ -43,6 +44,28 @@ export function AuthScreen() {
 
   const [busy, setBusy] =
     useState(false);
+  const handleForgotPassword = async () => {
+  if (!email) {
+    setError('Please enter your email first');
+    return;
+  }
+
+  setBusy(true);
+  setError(null);
+
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${window.location.origin}/reset-password`,
+  });
+
+  setBusy(false);
+
+  if (error) {
+    setError(error.message);
+  } else {
+    setError('Password reset link sent to your email.');
+  }
+};
+ 
 
 
 
@@ -453,37 +476,39 @@ export function AuthScreen() {
                     focus:outline-none
                   "
                 />
+</div>
 
-
+                         {/* Forgot Password */}
+            {mode === 'login' && (
+              <div className="text-right">
+                <button
+                  type="button"
+                  onClick={handleForgotPassword}
+                  className="text-sm text-teal-600 hover:underline"
+                >
+                  Forgot Password?
+                </button>
               </div>
-
-
-            </div>
-
-
-
-
-            {error && (
-
-              <div className="
-                rounded-xl
-                bg-red-50
-                border
-                border-red-100
-                px-4
-                py-3
-                text-sm
-                text-red-600
-              ">
-
-                {error}
-
-              </div>
-
             )}
 
 
+           {error && (
+  <div className="
+    rounded-xl
+    bg-red-50
+    border
+    border-red-100
+    px-4
+    py-3
+    text-sm
+    text-red-600
+  ">
+    {error}
+  </div>
+)}
+               
 
+</div>
 
 
             <Button
