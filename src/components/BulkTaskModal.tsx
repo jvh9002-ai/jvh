@@ -39,7 +39,15 @@ export const BulkTaskModal: React.FC<BulkTaskModalProps> = ({
   const [includeSaturday, setIncludeSaturday] = useState<boolean>(true);
   const [includeSunday, setIncludeSunday] = useState<boolean>(true);
   const [loading, setLoading] = useState(false);
-
+  const [ageFilter, setAgeFilter] = useState('all');
+const filteredTemplates =
+  ageFilter === 'all'
+    ? TASK_TEMPLATES
+    : TASK_TEMPLATES.filter(
+        (tpl) =>
+          tpl.ageGroup === ageFilter ||
+          tpl.ageGroup === 'all'
+      );
   if (!isOpen) return null;
 
   const handleSelectTemplate = (template: TaskTemplate) => {
@@ -143,7 +151,7 @@ export const BulkTaskModal: React.FC<BulkTaskModalProps> = ({
             <Sparkles className="w-4 h-4 text-amber-500" /> Readymade Task Library
           </label>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-            {TASK_TEMPLATES.map((tpl) => (
+            {filteredTemplates.map((tpl) => (
               <button
                 key={tpl.id}
                 type="button"
