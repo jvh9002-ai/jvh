@@ -191,7 +191,7 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
     </button>
   ))}
 </div>
-         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 items-start">
+        <div className="columns-2 md:columns-4 gap-2 space-y-2">
             <div className="mt-3">
   <label className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 block">
     📂 Category
@@ -230,7 +230,7 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
     key={tpl.id}
     type="button"
     onClick={() => handleSelectTemplate(tpl)}
-   className="p-2 bg-gray-50 hover:bg-indigo-50 hover:border-indigo-300 border border-gray-200 rounded-xl text-left transition"
+  className="break-inside-avoid mb-2 w-full p-2 bg-gray-50 hover:bg-indigo-50 hover:border-indigo-300 border border-gray-200 rounded-xl text-left transition"
   >
     <div className="text-base mb-0.5">
       {tpl.icon}
