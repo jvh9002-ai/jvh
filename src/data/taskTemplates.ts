@@ -1,12 +1,15 @@
 export interface TaskTemplate {
   id: string;
   title: string;
+  description?: string;
   category: string;
   points: number;
   ageGroup: string;
+  difficulty?: 'Easy' | 'Medium' | 'Hard';
+  frequency?: 'Daily' | 'Weekly' | 'Monthly' | 'One Time';
+  estimatedMinutes?: number;
   icon?: string;
 }
-
 export const TASK_TEMPLATES: TaskTemplate[] = [
 
   // 👶 Age 5-8
