@@ -230,9 +230,9 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
     key={tpl.id}
     type="button"
     onClick={() => handleSelectTemplate(tpl)}
-    className="p-3 bg-gray-50 hover:bg-indigo-50 hover:border-indigo-300 border border-gray-200 rounded-xl text-left transition"
+   className="p-2 bg-gray-50 hover:bg-indigo-50 hover:border-indigo-300 border border-gray-200 rounded-xl text-left transition"
   >
-    <div className="text-lg mb-1">
+    <div className="text-base mb-0.5">
       {tpl.icon}
     </div>
 
@@ -240,7 +240,7 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
       {tpl.title}
     </div>
 
-    <div className="text-xs text-gray-500 mt-1">
+    <div className="text-xs text-gray-500 mt-0.5">
       📂 {tpl.category}
     </div>
 
@@ -248,7 +248,7 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
       👦 Age: {tpl.ageGroup}
     </div>
 
-    <div className="text-xs font-bold text-indigo-600 mt-1">
+    <div className="text-xs font-bold text-indigo-600 mt-0.5">
       ⭐ {tpl.points} Points
     </div>
   </button>
