@@ -154,6 +154,13 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
           <label className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 block flex items-center gap-1">
             <Sparkles className="w-4 h-4 text-amber-500" /> Readymade Task Library
           </label>
+          <input
+  type="text"
+  placeholder="🔍 Search task..."
+  value={searchTerm}
+  onChange={(e) => setSearchTerm(e.target.value)}
+  className="w-full mb-3 px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none"
+/>
           <div className="flex flex-wrap gap-2 mb-3">
   {[
     'all',
