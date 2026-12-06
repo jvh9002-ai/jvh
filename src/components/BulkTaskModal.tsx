@@ -192,6 +192,39 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
   ))}
 </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+            <div className="mt-3">
+  <label className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 block">
+    📂 Category
+  </label>
+
+  <div className="flex flex-wrap gap-2">
+    {[
+      { value: 'all', label: 'All' },
+      { value: 'learning', label: '📚 Learning' },
+      { value: 'health', label: '💪 Health' },
+      { value: 'discipline', label: '🎯 Discipline' },
+      { value: 'skills', label: '🛠 Skills' },
+      { value: 'career', label: '💼 Career' },
+      { value: 'family', label: '❤️ Family' },
+      { value: 'finance', label: '💰 Finance' },
+      { value: 'business', label: '🏢 Business' },
+      { value: 'personal', label: '🌱 Personal' },
+    ].map((cat) => (
+      <button
+        key={cat.value}
+        type="button"
+        onClick={() => setCategoryFilter(cat.value)}
+        className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+          categoryFilter === cat.value
+            ? 'bg-indigo-600 text-white'
+            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+        }`}
+      >
+        {cat.label}
+      </button>
+    ))}
+  </div>
+</div>
             {filteredTemplates.map((tpl) => (
               <button
                 key={tpl.id}
