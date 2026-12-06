@@ -150,6 +150,31 @@ const filteredTemplates =
           <label className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 block flex items-center gap-1">
             <Sparkles className="w-4 h-4 text-amber-500" /> Readymade Task Library
           </label>
+          <div className="flex flex-wrap gap-2 mb-3">
+  {[
+    'all',
+    '5-8',
+    '9-12',
+    '13-17',
+    '18-24',
+    '25-45',
+    '45+',
+    'admin',
+  ].map((age) => (
+    <button
+      key={age}
+      type="button"
+      onClick={() => setAgeFilter(age)}
+      className={`px-3 py-1 rounded-xl text-xs font-semibold ${
+        ageFilter === age
+          ? 'bg-indigo-600 text-white'
+          : 'bg-gray-100 text-gray-600'
+      }`}
+    >
+      {age === 'all' ? 'All Ages' : age}
+    </button>
+  ))}
+</div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
             {filteredTemplates.map((tpl) => (
               <button
