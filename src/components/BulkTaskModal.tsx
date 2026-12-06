@@ -41,6 +41,7 @@ export const BulkTaskModal: React.FC<BulkTaskModalProps> = ({
   const [loading, setLoading] = useState(false);
   const [ageFilter, setAgeFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('all');
 const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
   const matchAge =
     ageFilter === 'all' ||
@@ -50,7 +51,11 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
   const matchSearch =
     tpl.title.toLowerCase().includes(searchTerm.toLowerCase());
 
-  return matchAge && matchSearch;
+  const matchCategory =
+    categoryFilter === 'all' ||
+    tpl.category === categoryFilter;
+
+  return matchAge && matchSearch && matchCategory;
 });
   if (!isOpen) return null;
 
