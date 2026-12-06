@@ -237,20 +237,44 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
     </div>
 
     <div className="font-semibold text-sm text-gray-800">
-      {tpl.title}
-    </div>
+  {tpl.title}
+</div>
 
-    <div className="text-xs text-gray-500 mt-0.5">
-      📂 {tpl.category}
-    </div>
+{tpl.description && (
+  <div className="text-xs text-gray-500 mt-1">
+    {tpl.description}
+  </div>
+)}
 
-    <div className="text-xs text-gray-500">
-      👦 Age: {tpl.ageGroup}
-    </div>
+<div className="text-xs text-gray-500 mt-1">
+  📂 {tpl.category}
+</div>
 
-    <div className="text-xs font-bold text-indigo-600 mt-0.5">
-      ⭐ {tpl.points} Points
-    </div>
+<div className="text-xs text-gray-500">
+  👦 Age: {tpl.ageGroup}
+</div>
+
+{tpl.difficulty && (
+  <div className="text-xs text-gray-500">
+    🟢 {tpl.difficulty}
+  </div>
+)}
+
+{tpl.estimatedMinutes && (
+  <div className="text-xs text-gray-500">
+    ⏱ {tpl.estimatedMinutes} min
+  </div>
+)}
+
+{tpl.frequency && (
+  <div className="text-xs text-gray-500">
+    📅 {tpl.frequency}
+  </div>
+)}
+
+<div className="text-xs font-bold text-indigo-600 mt-1">
+  ⭐ {tpl.points} Points
+</div>
   </button>
 ))}          </div>
         </div>
