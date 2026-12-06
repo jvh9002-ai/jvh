@@ -40,14 +40,18 @@ export const BulkTaskModal: React.FC<BulkTaskModalProps> = ({
   const [includeSunday, setIncludeSunday] = useState<boolean>(true);
   const [loading, setLoading] = useState(false);
   const [ageFilter, setAgeFilter] = useState('all');
-const filteredTemplates =
-  ageFilter === 'all'
-    ? TASK_TEMPLATES
-    : TASK_TEMPLATES.filter(
-        (tpl) =>
-          tpl.ageGroup === ageFilter ||
-          tpl.ageGroup === 'all'
-      );
+  const [searchTerm, setSearchTerm] = useState('');
+const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
+  const matchAge =
+    ageFilter === 'all' ||
+    tpl.ageGroup === ageFilter ||
+    tpl.ageGroup === 'all';
+
+  const matchSearch =
+    tpl.title.toLowerCase().includes(searchTerm.toLowerCase());
+
+  return matchAge && matchSearch;
+});
   if (!isOpen) return null;
 
   const handleSelectTemplate = (template: TaskTemplate) => {
