@@ -226,22 +226,33 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
   </div>
 </div>
             {filteredTemplates.map((tpl) => (
-              <button
-                key={tpl.id}
-                type="button"
-                onClick={() => handleSelectTemplate(tpl)}
-                className="p-2.5 bg-gray-50 hover:bg-indigo-50 hover:border-indigo-300 border border-gray-200 rounded-xl text-left transition"
-              >
-                <div className="text-lg">{tpl.icon}</div>
-                <div className="text-xs font-bold text-gray-800 mt-1 truncate">
-                  {tpl.title}
-                </div>
-                <div className="text-[10px] text-indigo-600 font-semibold">
-                  +{tpl.points} pts
-                </div>
-              </button>
-            ))}
-          </div>
+  <button
+    key={tpl.id}
+    type="button"
+    onClick={() => handleSelectTemplate(tpl)}
+    className="p-3 bg-gray-50 hover:bg-indigo-50 hover:border-indigo-300 border border-gray-200 rounded-xl text-left transition"
+  >
+    <div className="text-lg mb-1">
+      {tpl.icon}
+    </div>
+
+    <div className="font-semibold text-sm text-gray-800">
+      {tpl.title}
+    </div>
+
+    <div className="text-xs text-gray-500 mt-1">
+      📂 {tpl.category}
+    </div>
+
+    <div className="text-xs text-gray-500">
+      👦 Age: {tpl.ageGroup}
+    </div>
+
+    <div className="text-xs font-bold text-indigo-600 mt-1">
+      ⭐ {tpl.points} Points
+    </div>
+  </button>
+))}          </div>
         </div>
 
         <form onSubmit={handleCreateBulkTasks} className="mt-6 space-y-4">
