@@ -19,6 +19,7 @@ export function GrowthScoreScreen() {
   const { activeMember, members } = useAuth();
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
+  const [activityLogs, setActivityLogs] = useState<any[]>([]);
   const [allScores, setAllScores] = useState<Record<string, { scores: GrowthScores; tasks: Task[] }>>({});
 
   useEffect(() => {
@@ -27,6 +28,20 @@ export function GrowthScoreScreen() {
     supabase.from('tasks').select('*').eq('member_id', activeMember.id).order('created_at', { ascending: false })
       .then(({ data }) => { setTasks((data as Task[]) || []); setLoading(false); });
   }, [activeMember]);
+  useEffect(() => {
+  if (!activeMember) return;
+
+  supabase
+    .from('activity_logs')
+    .select('*')
+    .eq('member_id', activeMember.id)
+    .eq('event_type', 'task_completed')
+    .order('created_at', { ascending: false })
+    .then(({ data }) => {
+      setActivityLogs(data || []);
+    });
+
+}, [activeMember]);
 
   useEffect(() => {
     members.forEach(async (m) => {
@@ -41,6 +56,18 @@ export function GrowthScoreScreen() {
   const score = overallScore(scores);
   const completed = tasks.filter((t) => t.status === 'completed').length;
   const total = tasks.length;
+  const now = new Date();
+
+const last7Days = activityLogs.filter((log) => {
+  const date = new Date(log.created_at);
+  const diff =
+    (now.getTime() - date.getTime()) /
+    (1000 * 60 * 60 * 24);
+
+  return diff <= 7;
+});
+
+const weeklyCompleted = last7Days.length;
 
   return (
     <div className="min-h-screen">
