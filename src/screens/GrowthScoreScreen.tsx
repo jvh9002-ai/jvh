@@ -184,7 +184,7 @@ for (let i = 0; i < completionDates.length; i++) {
     <h3 className="font-bold text-gray-900">Habit Progress</h3>
   </div>
 
-  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
 
     <div className="p-4 rounded-xl bg-white border border-gray-100">
       <p className="text-sm text-gray-500">📅 This Week</p>
@@ -206,6 +206,16 @@ for (let i = 0; i < completionDates.length; i++) {
         tasks completed
       </p>
     </div>
+    {/* Current Streak */}
+<div className="p-4 rounded-xl bg-white border border-gray-100">
+  <p className="text-sm text-gray-500">🔥 Current Streak</p>
+  <p className="text-3xl font-bold text-gray-900 mt-1">
+    {currentStreak}
+  </p>
+  <p className="text-xs text-gray-500">
+    days active
+  </p>
+</div>
 
   </div>
 </Card>
