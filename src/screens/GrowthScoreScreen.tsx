@@ -57,6 +57,26 @@ export function GrowthScoreScreen() {
   const completed = tasks.filter((t) => t.status === 'completed').length;
   const total = tasks.length;
   const now = new Date();
+  const now = new Date();
+
+const weeklyCompleted = activityLogs.filter((log) => {
+  const date = new Date(log.created_at);
+  const diff =
+    (now.getTime() - date.getTime()) /
+    (1000 * 60 * 60 * 24);
+
+  return diff <= 7;
+}).length;
+
+
+const monthlyCompleted = activityLogs.filter((log) => {
+  const date = new Date(log.created_at);
+
+  return (
+    date.getMonth() === now.getMonth() &&
+    date.getFullYear() === now.getFullYear()
+  );
+}).length;
 
 const last7Days = activityLogs.filter((log) => {
   const date = new Date(log.created_at);
