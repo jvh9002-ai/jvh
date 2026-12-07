@@ -64,7 +64,7 @@ const weeklyCompleted = activityLogs.filter((log) => {
     (now.getTime() - date.getTime()) /
     (1000 * 60 * 60 * 24);
 
-  return diff <= 7;
+ return diff >= 0 && diff <= 7;
 }).length;
 
 
