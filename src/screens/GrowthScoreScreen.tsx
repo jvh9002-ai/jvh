@@ -98,6 +98,25 @@ for (let i = 0; i < completionDates.length; i++) {
     break;
   }
 }
+  const totalCompletedTasks = activityLogs.length;
+
+const achievements = [
+  {
+    title: "First Step",
+    emoji: "🥇",
+    unlocked: totalCompletedTasks >= 1,
+  },
+  {
+    title: "Task Master",
+    emoji: "⭐",
+    unlocked: totalCompletedTasks >= 50,
+  },
+  {
+    title: "7 Day Warrior",
+    emoji: "🔥",
+    unlocked: currentStreak >= 7,
+  },
+];
 
 
 
