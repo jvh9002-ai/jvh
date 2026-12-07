@@ -235,6 +235,40 @@ const achievements = [
     days active
   </p>
 </div>
+    {/* Achievements */}
+<Card className="p-5 rounded-2xl border border-yellow-100 bg-gradient-to-br from-yellow-50 via-white to-orange-50 shadow-sm">
+  <div className="flex items-center gap-3 mb-4">
+    <Award className="text-yellow-500" size={26} />
+    <h3 className="font-bold text-gray-900">
+      Achievements
+    </h3>
+  </div>
+
+  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    {achievements.map((badge) => (
+      <div
+        key={badge.title}
+        className={`p-4 rounded-xl border ${
+          badge.unlocked
+            ? 'bg-white border-yellow-200'
+            : 'bg-gray-50 border-gray-100 opacity-50'
+        }`}
+      >
+        <div className="text-3xl">
+          {badge.emoji}
+        </div>
+
+        <p className="font-semibold text-gray-900 mt-2">
+          {badge.title}
+        </p>
+
+        <p className="text-xs text-gray-500">
+          {badge.unlocked ? 'Unlocked ✅' : 'Locked 🔒'}
+        </p>
+      </div>
+    ))}
+  </div>
+</Card>
 
   </div>
 </Card>
