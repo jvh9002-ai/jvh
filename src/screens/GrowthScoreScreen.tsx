@@ -76,6 +76,28 @@ const monthlyCompleted = activityLogs.filter((log) => {
     date.getFullYear() === now.getFullYear()
   );
 }).length;
+  const completionDates = [
+  ...new Set(
+    activityLogs.map((log) =>
+      new Date(log.created_at).toISOString().split('T')[0]
+    )
+  )
+].sort().reverse();
+
+let currentStreak = 0;
+
+let checkDate = new Date();
+
+for (let i = 0; i < completionDates.length; i++) {
+  const date = checkDate.toISOString().split('T')[0];
+
+  if (completionDates.includes(date)) {
+    currentStreak++;
+    checkDate.setDate(checkDate.getDate() - 1);
+  } else {
+    break;
+  }
+}
 
 
 
