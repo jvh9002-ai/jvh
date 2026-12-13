@@ -76,6 +76,23 @@ export function TasksScreen() {
           points: task.points,
         });
       }
+      // Create notification for parent/admin
+
+const parent = members.find(
+  (m) => m.role === 'parent'
+);
+
+if (family && parent) {
+  await supabase.from('notifications').insert({
+    family_id: family.id,
+    receiver_member_id: parent.id,
+    sender_member_id: currentMember.id,
+    task_id: task.id,
+    type: 'task_completed',
+    title: 'Task Completed ✅',
+    message: `${currentMember.name} completed "${task.title}" and earned ${task.points} points.`,
+  });
+}
     } else if (currentMember) {
       const newPoints = Math.max(0, currentMember.points - task.points);
       await supabase.from('members').update({ points: newPoints }).eq('id', currentMember.id);
