@@ -39,7 +39,24 @@ export const BulkTaskModal: React.FC<BulkTaskModalProps> = ({
   const [includeSaturday, setIncludeSaturday] = useState<boolean>(true);
   const [includeSunday, setIncludeSunday] = useState<boolean>(true);
   const [loading, setLoading] = useState(false);
+  const [ageFilter, setAgeFilter] = useState('all');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('all');
+const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
+  const matchAge =
+    ageFilter === 'all' ||
+    tpl.ageGroup === ageFilter ||
+    tpl.ageGroup === 'all';
 
+  const matchSearch =
+    tpl.title.toLowerCase().includes(searchTerm.toLowerCase());
+
+  const matchCategory =
+    categoryFilter === 'all' ||
+    tpl.category === categoryFilter;
+
+  return matchAge && matchSearch && matchCategory;
+});
   if (!isOpen) return null;
 
   const handleSelectTemplate = (template: TaskTemplate) => {
@@ -142,24 +159,124 @@ export const BulkTaskModal: React.FC<BulkTaskModalProps> = ({
           <label className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 block flex items-center gap-1">
             <Sparkles className="w-4 h-4 text-amber-500" /> Readymade Task Library
           </label>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-            {TASK_TEMPLATES.map((tpl) => (
-              <button
-                key={tpl.id}
-                type="button"
-                onClick={() => handleSelectTemplate(tpl)}
-                className="p-2.5 bg-gray-50 hover:bg-indigo-50 hover:border-indigo-300 border border-gray-200 rounded-xl text-left transition"
-              >
-                <div className="text-lg">{tpl.icon}</div>
-                <div className="text-xs font-bold text-gray-800 mt-1 truncate">
-                  {tpl.title}
-                </div>
-                <div className="text-[10px] text-indigo-600 font-semibold">
-                  +{tpl.points} pts
-                </div>
-              </button>
-            ))}
-          </div>
+          <input
+  type="text"
+  placeholder="🔍 Search task..."
+  value={searchTerm}
+  onChange={(e) => setSearchTerm(e.target.value)}
+  className="w-full mb-3 px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none"
+/>
+          <div className="flex flex-wrap gap-2 mb-3">
+  {[
+    'all',
+    '5-8',
+    '9-12',
+    '13-17',
+    '18-24',
+    '25-45',
+    '45+',
+    'admin',
+  ].map((age) => (
+    <button
+      key={age}
+      type="button"
+      onClick={() => setAgeFilter(age)}
+      className={`px-3 py-1 rounded-xl text-xs font-semibold ${
+        ageFilter === age
+          ? 'bg-indigo-600 text-white'
+          : 'bg-gray-100 text-gray-600'
+      }`}
+    >
+      {age === 'all' ? 'All Ages' : age}
+    </button>
+  ))}
+</div>
+        <div className="columns-2 md:columns-4 gap-2 space-y-2">
+            <div className="mt-3">
+  <label className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 block">
+    📂 Category
+  </label>
+
+  <div className="flex flex-wrap gap-2">
+    {[
+      { value: 'all', label: 'All' },
+      { value: 'learning', label: '📚 Learning' },
+      { value: 'health', label: '💪 Health' },
+      { value: 'discipline', label: '🎯 Discipline' },
+      { value: 'skills', label: '🛠 Skills' },
+      { value: 'career', label: '💼 Career' },
+      { value: 'family', label: '❤️ Family' },
+      { value: 'finance', label: '💰 Finance' },
+      { value: 'business', label: '🏢 Business' },
+      { value: 'personal', label: '🌱 Personal' },
+    ].map((cat) => (
+      <button
+        key={cat.value}
+        type="button"
+        onClick={() => setCategoryFilter(cat.value)}
+        className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+          categoryFilter === cat.value
+            ? 'bg-indigo-600 text-white'
+            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+        }`}
+      >
+        {cat.label}
+      </button>
+    ))}
+  </div>
+</div>
+            {filteredTemplates.map((tpl) => (
+  <button
+    key={tpl.id}
+    type="button"
+    onClick={() => handleSelectTemplate(tpl)}
+  className="break-inside-avoid mb-2 w-full p-2 bg-gray-50 hover:bg-indigo-50 hover:border-indigo-300 border border-gray-200 rounded-xl text-left transition"
+  >
+    <div className="text-base mb-0.5">
+      {tpl.icon}
+    </div>
+
+    <div className="font-semibold text-sm text-gray-800">
+  {tpl.title}
+</div>
+
+{tpl.description && (
+  <div className="text-xs text-gray-500 mt-1">
+    {tpl.description}
+  </div>
+)}
+
+<div className="text-xs text-gray-500 mt-1">
+  📂 {tpl.category}
+</div>
+
+<div className="text-xs text-gray-500">
+  👦 Age: {tpl.ageGroup}
+</div>
+
+{tpl.difficulty && (
+  <div className="text-xs text-gray-500">
+    🟢 {tpl.difficulty}
+  </div>
+)}
+
+{tpl.estimatedMinutes && (
+  <div className="text-xs text-gray-500">
+    ⏱ {tpl.estimatedMinutes} min
+  </div>
+)}
+
+{tpl.frequency && (
+  <div className="text-xs text-gray-500">
+    📅 {tpl.frequency}
+  </div>
+)}
+
+<div className="text-xs font-bold text-indigo-600 mt-1">
+  ⭐ {tpl.points} Points
+</div>
+  </button>
+))}          </div>
         </div>
 
         <form onSubmit={handleCreateBulkTasks} className="mt-6 space-y-4">

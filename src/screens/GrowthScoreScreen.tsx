@@ -19,6 +19,7 @@ export function GrowthScoreScreen() {
   const { activeMember, members } = useAuth();
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
+  const [activityLogs, setActivityLogs] = useState<any[]>([]);
   const [allScores, setAllScores] = useState<Record<string, { scores: GrowthScores; tasks: Task[] }>>({});
 
   useEffect(() => {
@@ -27,6 +28,20 @@ export function GrowthScoreScreen() {
     supabase.from('tasks').select('*').eq('member_id', activeMember.id).order('created_at', { ascending: false })
       .then(({ data }) => { setTasks((data as Task[]) || []); setLoading(false); });
   }, [activeMember]);
+  useEffect(() => {
+  if (!activeMember) return;
+
+  supabase
+    .from('activity_logs')
+    .select('*')
+    .eq('member_id', activeMember.id)
+    .eq('event_type', 'task_completed')
+    .order('created_at', { ascending: false })
+    .then(({ data }) => {
+      setActivityLogs(data || []);
+    });
+
+}, [activeMember]);
 
   useEffect(() => {
     members.forEach(async (m) => {
@@ -41,6 +56,69 @@ export function GrowthScoreScreen() {
   const score = overallScore(scores);
   const completed = tasks.filter((t) => t.status === 'completed').length;
   const total = tasks.length;
+  const now = new Date();
+
+const weeklyCompleted = activityLogs.filter((log) => {
+  const date = new Date(log.created_at);
+  const diff =
+    (now.getTime() - date.getTime()) /
+    (1000 * 60 * 60 * 24);
+
+ return diff >= 0 && diff <= 7;
+}).length;
+
+
+const monthlyCompleted = activityLogs.filter((log) => {
+  const date = new Date(log.created_at);
+
+  return (
+    date.getMonth() === now.getMonth() &&
+    date.getFullYear() === now.getFullYear()
+  );
+}).length;
+  const completionDates = [
+  ...new Set(
+    activityLogs.map((log) =>
+      new Date(log.created_at).toISOString().split('T')[0]
+    )
+  )
+].sort().reverse();
+
+let currentStreak = 0;
+
+let checkDate = new Date();
+
+for (let i = 0; i < completionDates.length; i++) {
+  const date = checkDate.toISOString().split('T')[0];
+
+  if (completionDates.includes(date)) {
+    currentStreak++;
+    checkDate.setDate(checkDate.getDate() - 1);
+  } else {
+    break;
+  }
+}
+  const totalCompletedTasks = activityLogs.length;
+
+const achievements = [
+  {
+    title: "First Step",
+    emoji: "🥇",
+    unlocked: totalCompletedTasks >= 1,
+  },
+  {
+    title: "Task Master",
+    emoji: "⭐",
+    unlocked: totalCompletedTasks >= 50,
+  },
+  {
+    title: "7 Day Warrior",
+    emoji: "🔥",
+    unlocked: currentStreak >= 7,
+  },
+];
+
+
 
   return (
     <div className="min-h-screen">
@@ -118,7 +196,82 @@ export function GrowthScoreScreen() {
             );
           })}
         </div>
+{/* Habit Progress */}
+<Card className="p-5 rounded-2xl border border-teal-100 bg-gradient-to-br from-teal-50 via-white to-emerald-50 shadow-sm">
+  <div className="flex items-center gap-3 mb-4">
+    <TrendingUp className="text-teal-500" size={24} />
+    <h3 className="font-bold text-gray-900">Habit Progress</h3>
+  </div>
 
+  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+    <div className="p-4 rounded-xl bg-white border border-gray-100">
+      <p className="text-sm text-gray-500">📅 This Week</p>
+      <p className="text-3xl font-bold text-gray-900 mt-1">
+        {weeklyCompleted}
+      </p>
+      <p className="text-xs text-gray-500">
+        tasks completed
+      </p>
+    </div>
+
+
+    <div className="p-4 rounded-xl bg-white border border-gray-100">
+      <p className="text-sm text-gray-500">📆 This Month</p>
+      <p className="text-3xl font-bold text-gray-900 mt-1">
+        {monthlyCompleted}
+      </p>
+      <p className="text-xs text-gray-500">
+        tasks completed
+      </p>
+    </div>
+    {/* Current Streak */}
+<div className="p-4 rounded-xl bg-white border border-gray-100">
+  <p className="text-sm text-gray-500">🔥 Current Streak</p>
+  <p className="text-3xl font-bold text-gray-900 mt-1">
+    {currentStreak}
+  </p>
+  <p className="text-xs text-gray-500">
+    days active
+  </p>
+</div>
+    {/* Achievements */}
+<Card className="p-5 rounded-2xl border border-yellow-100 bg-gradient-to-br from-yellow-50 via-white to-orange-50 shadow-sm">
+  <div className="flex items-center gap-3 mb-4">
+    <Award className="text-yellow-500" size={26} />
+    <h3 className="font-bold text-gray-900">
+      Achievements
+    </h3>
+  </div>
+
+  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    {achievements.map((badge) => (
+      <div
+        key={badge.title}
+        className={`p-4 rounded-xl border ${
+          badge.unlocked
+            ? 'bg-white border-yellow-200'
+            : 'bg-gray-50 border-gray-100 opacity-50'
+        }`}
+      >
+        <div className="text-3xl">
+          {badge.emoji}
+        </div>
+
+        <p className="font-semibold text-gray-900 mt-2">
+          {badge.title}
+        </p>
+
+        <p className="text-xs text-gray-500">
+          {badge.unlocked ? 'Unlocked ✅' : 'Locked 🔒'}
+        </p>
+      </div>
+    ))}
+  </div>
+</Card>
+
+  </div>
+</Card>
         {/* Level progress */}
         <Card className="p-5 rounded-2xl border border-amber-100 bg-gradient-to-br from-amber-50 via-white to-orange-50 shadow-sm">
           <div className="flex items-center gap-3 mb-4">

@@ -65,7 +65,21 @@ export function TasksScreen() {
     if (newStatus === 'completed' && currentMember) {
       const newPoints = currentMember.points + task.points;
       await supabase.from('members').update({ points: newPoints }).eq('id', currentMember.id);
+const today = new Date().toISOString().split('T')[0];
 
+const { data: existing } = await supabase
+  .from('activity_logs')
+  .select('id')
+  .eq('member_id', currentMember.id)
+  .eq('event_type', 'task_completed')
+  .eq('title', task.title)
+  .gte('created_at', `${today}T00:00:00`)
+  .lte('created_at', `${today}T23:59:59`)
+  .maybeSingle();
+
+if (existing) {
+  return;
+}
       if (family) {
         await supabase.from('activity_logs').insert({
           family_id: family.id,
