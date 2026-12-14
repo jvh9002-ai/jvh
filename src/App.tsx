@@ -11,7 +11,7 @@ import { RewardsScreen } from './screens/RewardsScreen';
 import { GrowthScoreScreen } from './screens/GrowthScoreScreen';
 import { CoachScreen } from './screens/CoachScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
-import { NotificationsScreen } from './screens/NotificationsScreen';
+import NotificationsScreen from './screens/NotificationsScreen';
 function ScrollToTop() {
   const { pathname } = useLocation();
   
