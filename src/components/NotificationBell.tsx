@@ -1,9 +1,11 @@
 import { Bell } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/context/AuthContext";
 
 export function NotificationBell() {
+  const navigate = useNavigate();
 
   const auth = useAuth();
 
@@ -150,34 +152,52 @@ const markAsRead = async (id: string) => {
 
           ) : (
 
-            notifications.map((n)=>(
+            <div>
 
-              <div
-  key={n.id}
-  onClick={() => {
-  console.log("CLICKED:", n.id);
-  markAsRead(n.id);
-}}
-  className={`
-    p-2
-    border-b
-    text-sm
-    cursor-pointer
-    ${n.is_read ? "bg-white" : "bg-blue-50"}
-  `}
->
+  {notifications.map((n)=>(
 
-                <p className="font-medium">
-                  {n.title}
-                </p>
+    <div
+      key={n.id}
+      onClick={() => {
+        console.log("CLICKED:", n.id);
+        markAsRead(n.id);
+      }}
+      className={`
+        p-2
+        border-b
+        text-sm
+        cursor-pointer
+        ${n.is_read ? "bg-white" : "bg-blue-50"}
+      `}
+    >
 
-                <p className="text-gray-500">
-                  {n.message}
-                </p>
+      <p className="font-medium">
+        {n.title}
+      </p>
 
-              </div>
+      <p className="text-gray-500">
+        {n.message}
+      </p>
 
-            ))
+    </div>
+
+  ))}
+
+
+  <div
+    className="
+      mt-3
+      text-center
+      text-blue-600
+      cursor-pointer
+      font-medium
+    "
+    onClick={() => navigate("/notifications")}
+  >
+    View All Notifications
+  </div>
+
+</div>
           
           )}
 
