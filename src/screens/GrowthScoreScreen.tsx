@@ -196,6 +196,50 @@ const achievements = [
             );
           })}
         </div>
+        {/* Weekly Summary */}
+<Card className="p-5 rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-indigo-50 shadow-sm">
+
+  <div className="flex items-center gap-3 mb-4">
+    <TrendingUp className="text-blue-500" size={24} />
+    <h3 className="font-bold text-gray-900">
+      This Week Summary
+    </h3>
+  </div>
+
+  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+    <div className="p-4 rounded-xl bg-white border border-gray-100">
+      <p className="text-sm text-gray-500">
+        ✅ Tasks Completed
+      </p>
+      <p className="text-3xl font-bold text-gray-900 mt-1">
+        {weeklyCompleted}
+      </p>
+    </div>
+
+
+    <div className="p-4 rounded-xl bg-white border border-gray-100">
+      <p className="text-sm text-gray-500">
+        ⭐ Total Points
+      </p>
+      <p className="text-3xl font-bold text-gray-900 mt-1">
+        {activeMember.points || 0}
+      </p>
+    </div>
+
+
+    <div className="p-4 rounded-xl bg-white border border-gray-100">
+      <p className="text-sm text-gray-500">
+        🔥 Current Streak
+      </p>
+      <p className="text-3xl font-bold text-gray-900 mt-1">
+        {currentStreak}
+      </p>
+    </div>
+
+  </div>
+
+</Card>
 {/* Habit Progress */}
 <Card className="p-5 rounded-2xl border border-teal-100 bg-gradient-to-br from-teal-50 via-white to-emerald-50 shadow-sm">
   <div className="flex items-center gap-3 mb-4">
