@@ -49,10 +49,17 @@ export function NotificationBell() {
 
 const markAsRead = async (id: string) => {
 
-  await supabase
+  const { error } = await supabase
     .from("notifications")
     .update({ is_read: true })
     .eq("id", id);
+
+
+  if (error) {
+    console.log("Read update error:", error);
+    return;
+  }
+
 
   setNotifications((prev) =>
     prev.map((n) =>
