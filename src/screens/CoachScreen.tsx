@@ -77,6 +77,25 @@ export function CoachScreen() {
 
       <div ref={scrollRef} className="flex-1 overflow-y-auto px-5 lg:px-8 pb-4">
         <div className="max-w-2xl mx-auto space-y-4">
+          <Card className="p-5 rounded-2xl border border-purple-100 bg-gradient-to-br from-purple-50 via-white to-indigo-50 shadow-sm">
+
+  <div className="flex items-center gap-3 mb-3">
+    <Sparkles className="text-purple-500" size={22} />
+
+    <h3 className="font-bold text-gray-900">
+      AI Weekly Insight
+    </h3>
+  </div>
+
+  <p className="text-sm text-gray-700">
+    I am tracking {activeMember.name}'s growth journey.
+  </p>
+
+  <p className="text-sm text-gray-600 mt-2">
+    Complete tasks consistently to improve growth score and build better habits.
+  </p>
+
+</Card>
           {loading && <div className="flex justify-center py-8"><Spinner /></div>}
 
           {!loading && messages.length === 0 && (
