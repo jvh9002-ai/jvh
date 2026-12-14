@@ -1,7 +1,165 @@
+import { Bell } from "lucide-react";
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabaseClient";
+import { useAuth } from "@/context/AuthContext";
+
 export function NotificationBell() {
+
+  const auth = useAuth();
+
+  const activeMember = auth?.activeMember;
+  const family = auth?.family || auth?.currentFamily;
+
+  const [notifications, setNotifications] = useState<any[]>([]);
+  const [open, setOpen] = useState(false);
+
+
+  const loadNotifications = async () => {
+
+    if (!activeMember || !family) return;
+
+
+    const { data } = await supabase
+      .from("notifications")
+      .select("*")
+      .eq("receiver_member_id", activeMember.id)
+      .order("created_at", { ascending: false })
+      .limit(10);
+
+
+    if (data) {
+      setNotifications(data);
+    }
+
+  };
+
+
+  useEffect(() => {
+
+    loadNotifications();
+
+  }, [activeMember?.id]);
+
+
+
+  const unreadCount = notifications.filter(
+    (n) => !n.is_read
+  ).length;
+
+
+
   return (
-    <div>
-      🔔
+
+    <div className="relative">
+
+
+      <button
+
+        onClick={() => setOpen(!open)}
+
+        className="
+          relative
+          p-2
+          rounded-full
+          hover:bg-gray-100
+        "
+
+      >
+
+        <Bell size={22} />
+
+
+        {unreadCount > 0 && (
+
+          <span
+            className="
+              absolute
+              -top-1
+              -right-1
+              bg-red-500
+              text-white
+              text-xs
+              w-5
+              h-5
+              rounded-full
+              flex
+              items-center
+              justify-center
+            "
+          >
+
+            {unreadCount}
+
+          </span>
+
+        )}
+
+      </button>
+
+
+
+      {open && (
+
+        <div
+          className="
+            absolute
+            right-0
+            mt-2
+            w-80
+            bg-white
+            border
+            rounded-xl
+            shadow-lg
+            z-50
+            p-3
+          "
+        >
+
+          <h3 className="font-semibold mb-2">
+            Notifications
+          </h3>
+
+
+          {notifications.length === 0 ? (
+
+            <p className="text-sm text-gray-500">
+              No notifications
+            </p>
+
+          ) : (
+
+            notifications.map((n)=>(
+
+              <div
+                key={n.id}
+                className="
+                  p-2
+                  border-b
+                  text-sm
+                "
+              >
+
+                <p className="font-medium">
+                  {n.title}
+                </p>
+
+                <p className="text-gray-500">
+                  {n.message}
+                </p>
+
+              </div>
+
+            ))
+
+          )}
+
+        </div>
+
+      )}
+
+
     </div>
+
   );
+
 }
