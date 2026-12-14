@@ -178,19 +178,7 @@ const markAsRead = async (id: string) => {
               </div>
 
             ))
-          <div
-  className="
-    mt-3
-    text-center
-    text-blue-600
-    cursor-pointer
-    font-medium
-  "
-  onClick={() => window.location.href = "/notifications"}
->
-  View All Notifications
-</div>
-
+          
           )}
 
         </div>
