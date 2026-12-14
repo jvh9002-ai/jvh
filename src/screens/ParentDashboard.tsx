@@ -77,7 +77,7 @@ export function ParentDashboard() {
     });
 
 
-  },[family,members]);
+  },[family,members,activeMember]);
 
 
 
@@ -98,7 +98,7 @@ export function ParentDashboard() {
 
     setActiveMember(m);
 
-    navigate('/tasks');
+    
 
   };
 
