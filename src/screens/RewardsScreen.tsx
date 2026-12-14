@@ -68,18 +68,27 @@ export function RewardsScreen() {
       />
 
       <div className="px-5 lg:px-8 pb-8 space-y-4">
-        {!isParent && currentMember && (
-          <Card className="p-5 bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 border-0 text-white shadow-lg rounded-2xl">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-amber-50 text-sm">Your Points</p>
-               <p className="text-4xl font-bold mt-1">{currentMember.points}</p>
-              </div>
-              <Star className="text-white/50" size={40} />
-            </div>
-          </Card>
-        )}
+       {!isParent && currentMember && (
+  <Card className="p-5 rounded-2xl border border-teal-100 bg-gradient-to-br from-teal-50 via-white to-emerald-50 shadow-sm">
 
+    <div className="flex items-center gap-3">
+      <div className="text-3xl">
+        🌱
+      </div>
+
+      <div>
+        <h3 className="font-bold text-gray-900">
+          Keep Growing!
+        </h3>
+
+        <p className="text-sm text-gray-600 mt-1">
+          Complete tasks, earn points, and unlock exciting rewards.
+        </p>
+      </div>
+    </div>
+
+  </Card>
+)}
         {isParent && members.length > 0 && (
           <Card className="p-4">
             <label className="block text-sm font-medium text-gray-700 mb-2">Filter rewards by member</label>
