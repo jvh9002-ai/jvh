@@ -154,7 +154,10 @@ const markAsRead = async (id: string) => {
 
               <div
   key={n.id}
-  onClick={() => markAsRead(n.id)}
+  onClick={() => {
+  console.log("CLICKED:", n.id);
+  markAsRead(n.id);
+}}
   className={`
     p-2
     border-b
