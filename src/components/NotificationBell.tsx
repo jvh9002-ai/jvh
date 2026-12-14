@@ -47,7 +47,22 @@ export function NotificationBell() {
   ).length;
 
 
+const markAsRead = async (id: string) => {
 
+  await supabase
+    .from("notifications")
+    .update({ is_read: true })
+    .eq("id", id);
+
+  setNotifications((prev) =>
+    prev.map((n) =>
+      n.id === id
+        ? { ...n, is_read: true }
+        : n
+    )
+  );
+
+};
   return (
 
     <div className="relative">
@@ -131,13 +146,16 @@ export function NotificationBell() {
             notifications.map((n)=>(
 
               <div
-                key={n.id}
-                className="
-                  p-2
-                  border-b
-                  text-sm
-                "
-              >
+  key={n.id}
+  onClick={() => markAsRead(n.id)}
+  className={`
+    p-2
+    border-b
+    text-sm
+    cursor-pointer
+    ${n.is_read ? "bg-white" : "bg-blue-50"}
+  `}
+>
 
                 <p className="font-medium">
                   {n.title}
