@@ -1,1 +1,180 @@
+import { useEffect, useState } from 'react';
+import { useAuth } from '@/context/AuthContext';
+import { supabase } from '@/lib/supabase';
+import { TopBar } from '@/components/Sidebar';
+import { Card, Button, Spinner } from '@/components/ui';
+import type { Task } from '@/types/database';
+import { CheckCircle, Clock, Briefcase } from 'lucide-react';
 
+export function WorkDashboard() {
+  const { activeMember, members, family } = useAuth();
+
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const isOwner = family?.owner_id === activeMember?.id;
+  const staffMembers = members.filter((m) => m.role === 'staff');
+
+
+  useEffect(() => {
+    if (!activeMember || !family) return;
+
+    let query = supabase
+      .from('tasks')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+
+    if (!isOwner) {
+      query = query.eq('member_id', activeMember.id);
+    }
+
+    query.then(({ data }) => {
+      setTasks((data as Task[]) || []);
+      setLoading(false);
+    });
+
+  }, [activeMember, family, isOwner]);
+
+
+  const completeTask = async (task: Task) => {
+
+    await supabase
+      .from('tasks')
+      .update({
+        status: 'completed',
+        completed_at: new Date().toISOString(),
+        completed_by: activeMember?.id,
+      })
+      .eq('id', task.id);
+
+
+    setTasks(
+      tasks.map((t) =>
+        t.id === task.id
+          ? {
+              ...t,
+              status: 'completed',
+              completed_at: new Date().toISOString(),
+              completed_by: activeMember?.id || null,
+            }
+          : t
+      )
+    );
+  };
+
+
+  return (
+    <div className="min-h-screen">
+
+      <TopBar
+        title="Work Dashboard"
+        subtitle={
+          isOwner
+            ? "Manage your team's work"
+            : "Your assigned work"
+        }
+      />
+
+
+      <div className="px-5 lg:px-8 pb-8 space-y-5">
+
+
+        {isOwner && (
+          <Card className="p-5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl">
+
+            <div className="flex items-center gap-3">
+
+              <Briefcase size={32}/>
+
+              <div>
+                <h2 className="text-xl font-bold">
+                  Business Mode
+                </h2>
+
+                <p className="text-sm text-blue-100">
+                  Team members: {staffMembers.length}
+                </p>
+              </div>
+
+            </div>
+
+          </Card>
+        )}
+
+
+
+        <Card className="p-5">
+
+          <h3 className="font-bold text-gray-900 mb-4">
+            {isOwner ? "Team Work Status" : "My Work"}
+          </h3>
+
+
+          {loading ? (
+            <div className="flex justify-center py-6">
+              <Spinner/>
+            </div>
+          ) : tasks.length === 0 ? (
+
+            <p className="text-sm text-gray-400">
+              No work assigned yet.
+            </p>
+
+          ) : (
+
+            <div className="space-y-3">
+
+              {tasks.map((task)=>(
+                <div
+                  key={task.id}
+                  className="flex items-center justify-between p-4 rounded-xl bg-gray-50"
+                >
+
+                  <div>
+
+                    <p className="font-semibold text-gray-900">
+                      {task.title}
+                    </p>
+
+                    <div className="flex items-center gap-2 text-xs text-gray-500 mt-1">
+
+                      {task.status === 'completed'
+                        ?
+                        <CheckCircle size={14} className="text-green-500"/>
+                        :
+                        <Clock size={14}/>
+                      }
+
+                      {task.status}
+
+                    </div>
+
+                  </div>
+
+
+                  {!isOwner && task.status !== 'completed' && (
+
+                    <Button
+                      onClick={()=>completeTask(task)}
+                    >
+                      Complete
+                    </Button>
+
+                  )}
+
+                </div>
+              ))}
+
+            </div>
+
+          )}
+
+        </Card>
+
+
+      </div>
+
+    </div>
+  );
+}
