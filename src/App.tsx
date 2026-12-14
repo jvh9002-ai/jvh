@@ -11,6 +11,7 @@ import { RewardsScreen } from './screens/RewardsScreen';
 import { GrowthScoreScreen } from './screens/GrowthScoreScreen';
 import { CoachScreen } from './screens/CoachScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
+import { NotificationsScreen } from './screens/NotificationsScreen';
 function ScrollToTop() {
   const { pathname } = useLocation();
   
@@ -42,6 +43,7 @@ export default function App() {
   <Route path="/growth" element={<GrowthScoreScreen />} />
   <Route path="/aicoach" element={<CoachScreen />} />
   <Route path="/family" element={<ProfileScreen />} />
+  <Route path="/notifications" element={<NotificationsScreen />} />
 </Route>
 
 <Route path="*" element={<Navigate to="/" replace />} />
