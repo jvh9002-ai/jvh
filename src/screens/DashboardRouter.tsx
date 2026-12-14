@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ParentDashboard } from '@/screens/ParentDashboard';
 import { ChildDashboard } from '@/screens/ChildDashboard';
 import { TeenDashboard } from '@/screens/TeenDashboard';
+import { CollegeDashboard } from '@/screens/CollegeDashboard';
 import { WorkDashboard } from '@/screens/WorkDashboard';
 
 export function DashboardRouter() {
