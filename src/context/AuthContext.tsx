@@ -58,6 +58,9 @@ if (allFamilies.length > 0) {
     .order('created_at', { ascending: true });
 
   setMembers((mems as Member[]) || []);
+  if (mems && mems.length > 0) {
+  setActiveMemberState(mems[0] as Member);
+}
 } else {
   setFamily(null);
   setMembers([]);
