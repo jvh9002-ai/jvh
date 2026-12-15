@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { supabase } from '@/lib/supabase';
 import { TopBar } from '@/components/Sidebar';
@@ -7,6 +8,7 @@ import type { Task } from '@/types/database';
 import { CheckCircle, Clock, Briefcase } from 'lucide-react';
 
 export function WorkDashboard() {
+  const navigate = useNavigate();
   const { activeMember, members, family } = useAuth();
 
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -95,6 +97,11 @@ export function WorkDashboard() {
                 <p className="text-sm text-blue-100">
                   Team members: {staffMembers.length}
                 </p>
+                <Button
+  onClick={() => navigate('/create-work')}
+>
+  + Create Work
+</Button>
               </div>
 
             </div>
