@@ -54,7 +54,11 @@ if (!family || !family.is_onboarded) {
 }
 
 if (!activeMember) {
-  return null;
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <Spinner className="h-8 w-8" />
+    </div>
+  );
 }
   return (
     <div className="flex min-h-screen bg-gray-50">
