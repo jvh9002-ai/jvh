@@ -44,24 +44,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const allFamilies = (fams as Family[]) || [];
 
-  setFamilies(allFamilies);
+setFamilies(allFamilies);
 
-  if (allFamilies.length > 0) {
-    const firstFamily = allFamilies[0];
+if (allFamilies.length > 0) {
+  const firstFamily = allFamilies[0];
 
-    setFamily(firstFamily);
+  setFamily(firstFamily);
 
-    const { data: mems } = await supabase
-      .from('members')
-      .select('*')
-      .eq('family_id', firstFamily.id)
-      .order('created_at', { ascending: true });
+  const { data: mems } = await supabase
+    .from('members')
+    .select('*')
+    .eq('family_id', firstFamily.id)
+    .order('created_at', { ascending: true });
 
-    setMembers((mems as Member[]) || []);
-  } else {
-    setFamily(null);
-    setMembers([]);
-  }
+  setMembers((mems as Member[]) || []);
+} else {
+  setFamily(null);
+  setMembers([]);
+}
 };
   const refreshFamily = async () => {
     if (user) {
