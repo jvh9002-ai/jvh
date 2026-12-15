@@ -98,23 +98,26 @@ export function ProfileScreen() {
           )}
         </Card>
 {/* Work Mode */}
-<Card 
+<Card
   className="p-6 rounded-3xl border border-gray-100 shadow-md hover:shadow-lg transition-all cursor-pointer"
   onClick={() => navigate('/workspace/create')}
 >
   <div className="flex items-center gap-3">
     <Briefcase className="text-teal-600" size={20} />
+
     <div>
       <h3 className="font-bold text-gray-900">
         Work Mode
       </h3>
+
       <p className="text-sm text-gray-500">
         Create your business workspace
       </p>
     </div>
+
+    <ChevronRight className="ml-auto text-gray-300" size={18} />
   </div>
-</Card>
-        {/* Account details */}
+</Card>        {/* Account details */}
         <Card className="p-6 rounded-3xl border border-gray-100 shadow-md hover:shadow-lg transition-all">
           <h3 className="font-bold text-gray-900 mb-4">Account Details</h3>
           <div className="space-y-3">
