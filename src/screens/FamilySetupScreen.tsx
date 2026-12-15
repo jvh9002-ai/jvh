@@ -83,7 +83,13 @@ export function FamilySetupScreen() {
       return;
     }
     await refreshFamily();
-    setStep('members');
+
+if (isWork) {
+  await completeOnboarding();
+  navigate('/dashboard', { replace: true });
+} else {
+  setStep('members');
+}
   };
 
   const addMember = async () => {
