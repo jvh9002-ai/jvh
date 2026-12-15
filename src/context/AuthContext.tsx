@@ -7,6 +7,7 @@ interface AuthState {
   user: User | null;
   session: Session | null;
   family: Family | null;
+  families: Family[];
   members: Member[];
   activeMember: Member | null;
   loading: boolean;
@@ -25,32 +26,40 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [family, setFamily] = useState<Family | null>(null);
+  const [families, setFamilies] = useState<Family[]>([]);
   const [members, setMembers] = useState<Member[]>([]);
   const [activeMember, setActiveMemberState] = useState<Member | null>(null);
   const [loading, setLoading] = useState(true);
   const [authInitialized, setAuthInitialized] = useState(false);
 
   const loadFamilyData = async (userId: string) => {
-    const { data: fam } = await supabase
-      .from('families')
+  const { data: fams } = await supabase
+    .from('families')
+    .select('*')
+    .eq('owner_id', userId)
+    .order('created_at', { ascending: true });
+
+  const allFamilies = (fams as Family[]) || [];
+
+  setFamilies(allFamilies);
+
+  if (allFamilies.length > 0) {
+    const firstFamily = allFamilies[0];
+
+    setFamily(firstFamily);
+
+    const { data: mems } = await supabase
+      .from('members')
       .select('*')
-      .eq('owner_id', userId)
-      .maybeSingle();
+      .eq('family_id', firstFamily.id)
+      .order('created_at', { ascending: true });
 
-    setFamily(fam as Family | null);
-
-    if (fam) {
-      const { data: mems } = await supabase
-        .from('members')
-        .select('*')
-        .eq('family_id', fam.id)
-        .order('created_at', { ascending: true });
-      setMembers((mems as Member[]) || []);
-    } else {
-      setMembers([]);
-    }
-  };
-
+    setMembers((mems as Member[]) || []);
+  } else {
+    setFamily(null);
+    setMembers([]);
+  }
+};
   const refreshFamily = async () => {
     if (user) {
       await loadFamilyData(user.id);
@@ -134,6 +143,7 @@ password: password.trim(),
   const signOut = async () => {
     await supabase.auth.signOut();
     setFamily(null);
+    setFamilies([]);
     setMembers([]);
     setActiveMemberState(null);
   };
@@ -148,6 +158,7 @@ password: password.trim(),
         user,
         session,
         family,
+        families,
         members,
         activeMember,
         loading,
