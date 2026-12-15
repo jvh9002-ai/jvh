@@ -8,7 +8,7 @@ import { Spinner } from '@/components/ui';
 export function AppLayout() {
   const { user, loading, family, families, activeMember, members, setActiveMember, authInitialized } = useAuth();
   const navigate = useNavigate();
-  console.log("USER FAMILIES:", families);
+  console.log("USER FAMILIES DETAIL:", JSON.stringify(families, null, 2));
   const [memberLoading, setMemberLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('dashboard');
 
