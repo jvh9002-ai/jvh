@@ -39,6 +39,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     .eq('owner_id', userId)
         .order('created_at', { ascending: true });
     console.log("USER FAMILY DATA:", fams);
+    console.log("FIRST FAMILY:", fams?.[0]);
     
 
   const allFamilies = (fams as Family[]) || [];
