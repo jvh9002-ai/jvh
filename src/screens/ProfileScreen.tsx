@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { TopBar } from '@/components/Sidebar';
 import { Card, Button, Badge } from '@/components/ui';
-import { User, Settings, LogOut, Plus, Users, Mail, Calendar, Award, ChevronRight } from 'lucide-react';
+import { User, Settings, LogOut, Plus, Users, Mail, Calendar, Award, ChevronRight, Briefcase } from 'lucide-react';
 
 export function ProfileScreen() {
   const { user, family, members, activeMember, signOut } = useAuth();
@@ -97,7 +97,23 @@ export function ProfileScreen() {
             </Button>
           )}
         </Card>
-
+{/* Work Mode */}
+<Card 
+  className="p-6 rounded-3xl border border-gray-100 shadow-md hover:shadow-lg transition-all cursor-pointer"
+  onClick={() => navigate('/workspace/create')}
+>
+  <div className="flex items-center gap-3">
+    <Briefcase className="text-teal-600" size={20} />
+    <div>
+      <h3 className="font-bold text-gray-900">
+        Work Mode
+      </h3>
+      <p className="text-sm text-gray-500">
+        Create your business workspace
+      </p>
+    </div>
+  </div>
+</Card>
         {/* Account details */}
         <Card className="p-6 rounded-3xl border border-gray-100 shadow-md hover:shadow-lg transition-all">
           <h3 className="font-bold text-gray-900 mb-4">Account Details</h3>
