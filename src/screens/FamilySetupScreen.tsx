@@ -29,9 +29,7 @@ export function FamilySetupScreen() {
   const { user, family, refreshFamily, completeOnboarding, authInitialized, loading } = useAuth();
   const navigate = useNavigate();
   const [mode, setMode] = useState<FamilyMode>('family');
-  const [step, setStep] = useState<'family' | 'members'>(
-    family ? 'members' : 'family'
-  );
+  const [step, setStep] = useState<'family' | 'members'>('family');
   const [entityName, setEntityName] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -50,10 +48,14 @@ export function FamilySetupScreen() {
       return;
     }
 
-    if (family && family.is_onboarded && window.location.pathname !== '/family/add') {
-      navigate('/dashboard', { replace: true });
-      return;
-    }
+    if (
+  family &&
+  family.is_onboarded &&
+  window.location.pathname === '/family/add'
+) {
+  setStep('members');
+  return;
+}
 
     if (family && !family.is_onboarded && step === 'family') {
       setStep('members');
