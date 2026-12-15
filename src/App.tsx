@@ -12,6 +12,7 @@ import { GrowthScoreScreen } from './screens/GrowthScoreScreen';
 import { CoachScreen } from './screens/CoachScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
 import { NotificationsScreen } from './screens/NotificationsScreen';
+import { CreateWorkspaceScreen } from './screens/CreateWorkspaceScreen';
 function ScrollToTop() {
   const { pathname } = useLocation();
   
@@ -32,6 +33,7 @@ export default function App() {
         <Route path="/reset-password" element={<ResetPasswordScreen />} />
 
 <Route path="/setup" element={<FamilySetupScreen />} />
+        <Route path="/workspace/create" element={<CreateWorkspaceScreen />} />
 
 <Route path="/family/add" element={<FamilySetupScreen />} />
 
