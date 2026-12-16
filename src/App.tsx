@@ -35,6 +35,7 @@ export default function App() {
 
 <Route path="/setup" element={<FamilySetupScreen />} />
         <Route path="/workspace/create" element={<CreateWorkspaceScreen />} />
+        <Route path="/workspace" element={<WorkspaceHubScreen />} />
 
 <Route path="/family/add" element={<FamilySetupScreen />} />
 
@@ -43,7 +44,7 @@ export default function App() {
   <Route path="/dashboard" element={<DashboardRouter />} />
   <Route path="/tasks" element={<TasksScreen />} />
   <Route path="/rewards" element={<RewardsScreen />} />
-  <Route path="/workspace" element={<WorkspaceHubScreen />} />
+  
   <Route path="/growth" element={<GrowthScoreScreen />} />
   <Route path="/aicoach" element={<CoachScreen />} />
   <Route path="/family" element={<ProfileScreen />} />
