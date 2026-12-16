@@ -9,6 +9,9 @@ export function AppLayout() {
   const { user, loading, family, families, activeMember, members, setActiveMember, authInitialized } = useAuth();
   const navigate = useNavigate();
   console.log("USER FAMILIES DETAIL:", JSON.stringify(families, null, 2));
+  console.log("APP FAMILY:", family);
+console.log("APP MEMBERS:", members);
+console.log("APP ACTIVE MEMBER:", activeMember);
   const [memberLoading, setMemberLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('dashboard');
 
