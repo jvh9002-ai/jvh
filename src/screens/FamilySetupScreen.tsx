@@ -47,6 +47,15 @@ export function FamilySetupScreen() {
       navigate('/auth', { replace: true });
       return;
     }
+  
+if (
+  family &&
+  family.is_onboarded &&
+  window.location.pathname === "/setup"
+) {
+  navigate("/dashboard", { replace: true });
+  return;
+}
 
     if (
   family &&
