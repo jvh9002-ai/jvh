@@ -3,8 +3,15 @@ import { useAuth } from '@/context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 
 export function WorkspaceHubScreen() {
-  const { user } = useAuth();
+  const { user, families } = useAuth();
   const navigate = useNavigate();
+  const familyWorkspace = families.find(
+  (f) => f.mode === 'family'
+);
+
+const workWorkspace = families.find(
+  (f) => f.mode === 'work'
+);
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
