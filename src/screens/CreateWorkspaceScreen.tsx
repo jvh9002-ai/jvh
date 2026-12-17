@@ -56,7 +56,7 @@ if (memberError) {
 
     setBusy(false);
 
-    navigate('/dashboard', { replace: true });
+   navigate('/workspace', { replace: true });
   };
 
 
