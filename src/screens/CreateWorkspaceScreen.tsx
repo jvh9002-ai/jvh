@@ -19,14 +19,16 @@ export function CreateWorkspaceScreen() {
     setBusy(true);
     setError('');
 
-    const { error } = await supabase
-      .from('families')
-      .insert({
-        name,
-        owner_id: user.id,
-        mode: 'work',
-        is_onboarded: true,
-      });
+    const { data: newWorkspace, error } = await supabase
+  .from('families')
+  .insert({
+    name,
+    owner_id: user.id,
+    mode: 'work',
+    is_onboarded: true,
+  })
+  .select()
+  .single();
 
     if (error) {
       setError(error.message);
