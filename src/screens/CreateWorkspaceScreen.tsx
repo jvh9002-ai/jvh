@@ -35,6 +35,22 @@ export function CreateWorkspaceScreen() {
       setBusy(false);
       return;
     }
+    const { error: memberError } = await supabase
+  .from('members')
+  .insert({
+    family_id: newWorkspace.id,
+    name: user.user_metadata?.name || 'Owner',
+    role: 'staff',
+    age: 25,
+    avatar_emoji: '💼',
+    points: 0,
+  });
+
+if (memberError) {
+  setError(memberError.message);
+  setBusy(false);
+  return;
+}
 
     await refreshFamily();
 
