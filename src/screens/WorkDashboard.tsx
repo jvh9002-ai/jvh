@@ -14,7 +14,7 @@ export function WorkDashboard() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const isOwner = family?.owner_id === activeMember?.id;
+  const isOwner = activeMember?.role === 'parent';
   const staffMembers = members.filter((m) => m.role === 'staff');
 
 
