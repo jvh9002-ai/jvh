@@ -15,7 +15,9 @@ export function WorkDashboard() {
   const [loading, setLoading] = useState(true);
 
   const isOwner = activeMember?.role === 'parent';
-  const staffMembers = members.filter((m) => m.role === 'staff');
+  const staffMembers = members.filter(
+  (m) => m.id !== activeMember?.id
+);
 
 
   useEffect(() => {
