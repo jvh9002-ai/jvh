@@ -7,6 +7,7 @@ interface AuthState {
   user: User | null;
   session: Session | null;
   family: Family | null;
+  setFamily: (family: Family | null) => void;
   families: Family[];
   members: Member[];
   activeMember: Member | null;
@@ -164,6 +165,7 @@ password: password.trim(),
         user,
         session,
         family,
+        setFamily,
         families,
         members,
         activeMember,
