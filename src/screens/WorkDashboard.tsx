@@ -99,10 +99,10 @@ export function WorkDashboard() {
                 <p className="text-sm text-blue-100">
                   Team members: {staffMembers.length}
                 </p>
-                <Button
-  onClick={() => navigate('/create-work')}
+               <Button
+  onClick={() => navigate('/family/add')}
 >
-  + Create Work
+  + Add Staff
 </Button>
               </div>
 
