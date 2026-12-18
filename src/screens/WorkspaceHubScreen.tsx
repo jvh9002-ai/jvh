@@ -27,22 +27,39 @@ const workWorkspace = families.find(
 
         <div className="mt-6 space-y-3">
 
-          <button
-            onClick={() => navigate('/dashboard')}
-            className="w-full p-4 rounded-xl bg-teal-50 text-teal-700 font-semibold"
-          >
-            👨‍👩‍👧 Family Workspace
-          </button>
+  {familyWorkspace && (
+    <button
+      onClick={() => navigate('/dashboard')}
+      className="w-full p-4 rounded-xl bg-teal-50 text-teal-700 font-semibold"
+    >
+      👨‍👩‍👧 {familyWorkspace.name}
+      <div className="text-xs font-normal mt-1">
+        Open Family Workspace
+      </div>
+    </button>
+  )}
 
-          <button
-            onClick={() => navigate('/workspace/create')}
-            className="w-full p-4 rounded-xl bg-blue-50 text-blue-700 font-semibold"
-          >
-            💼 Create Work Workspace
-          </button>
 
-        </div>
+  {workWorkspace ? (
+    <button
+      onClick={() => navigate('/dashboard')}
+      className="w-full p-4 rounded-xl bg-blue-50 text-blue-700 font-semibold"
+    >
+      💼 {workWorkspace.name}
+      <div className="text-xs font-normal mt-1">
+        Open Work Workspace
+      </div>
+    </button>
+  ) : (
+    <button
+      onClick={() => navigate('/workspace/create')}
+      className="w-full p-4 rounded-xl bg-blue-50 text-blue-700 font-semibold"
+    >
+      💼 Create Work Workspace
+    </button>
+  )}
 
+</div>
       </div>
     </div>
   );
