@@ -3,7 +3,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 
 export function WorkspaceHubScreen() {
-  const { user, families } = useAuth();
+  const { user, families, setFamily } = useAuth();
   const navigate = useNavigate();
   const familyWorkspace = families.find(
   (f) => f.mode === 'family'
@@ -29,7 +29,12 @@ const workWorkspace = families.find(
 
   {familyWorkspace && (
     <button
-      onClick={() => navigate('/dashboard')}
+      onClick={() => {
+  if (!familyWorkspace) return;
+
+  setFamily(familyWorkspace);
+  navigate('/dashboard');
+}}
       className="w-full p-4 rounded-xl bg-teal-50 text-teal-700 font-semibold"
     >
       👨‍👩‍👧 {familyWorkspace.name}
