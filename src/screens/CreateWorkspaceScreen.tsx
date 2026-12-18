@@ -40,7 +40,7 @@ export function CreateWorkspaceScreen() {
   .insert({
     family_id: newWorkspace.id,
     name: user.user_metadata?.name || 'Owner',
-    role: 'staff',
+    role: 'parent',
     age: 25,
     avatar_emoji: '💼',
     points: 0,
