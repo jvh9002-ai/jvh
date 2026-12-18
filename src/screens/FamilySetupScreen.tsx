@@ -62,6 +62,7 @@ if (
   family.is_onboarded &&
   window.location.pathname === '/family/add'
 ) {
+      setMode(family.mode);
   setStep('members');
   return;
 }
