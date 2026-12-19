@@ -29,9 +29,10 @@ const workWorkspace = families.find(
 
   {familyWorkspace && (
     <button
-      onClick={() => {
+     onClick={() => {
   if (!familyWorkspace) return;
 
+  localStorage.setItem('activeWorkspaceId', familyWorkspace.id);
   setFamily(familyWorkspace);
   navigate('/dashboard');
 }}
@@ -48,9 +49,10 @@ const workWorkspace = families.find(
   {workWorkspace ? (
     <button
       onClick={() => {
-        setFamily(workWorkspace);
-        navigate('/dashboard');
-      }}
+  localStorage.setItem('activeWorkspaceId', workWorkspace.id);
+  setFamily(workWorkspace);
+  navigate('/dashboard');
+}}
       className="w-full p-4 rounded-xl bg-blue-50 text-blue-700 font-semibold"
     >
       💼 {workWorkspace.name}
