@@ -17,6 +17,7 @@ export function ProfileScreen() {
 
   const isParent = activeMember.role === 'parent';
   const workSpace = families.find((f) => f.mode === 'work');
+ const familyWorkspace = families.find((f) => f.mode === 'family');
   const roleColors: Record<string, string> = {
     parent: 'bg-teal-50 text-teal-700',
     child: 'bg-pink-50 text-pink-700',
