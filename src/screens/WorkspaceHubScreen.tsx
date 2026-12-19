@@ -47,7 +47,10 @@ const workWorkspace = families.find(
 
   {workWorkspace ? (
     <button
-      onClick={() => navigate('/dashboard')}
+      onClick={() => {
+        setFamily(workWorkspace);
+        navigate('/dashboard');
+      }}
       className="w-full p-4 rounded-xl bg-blue-50 text-blue-700 font-semibold"
     >
       💼 {workWorkspace.name}
