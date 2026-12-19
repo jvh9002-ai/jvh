@@ -5,7 +5,7 @@ import { Card, Button, Badge } from '@/components/ui';
 import { User, Settings, LogOut, Plus, Users, Mail, Calendar, Award, ChevronRight, Briefcase } from 'lucide-react';
 
 export function ProfileScreen() {
- const { user, family, families, members, activeMember, signOut } = useAuth();
+ const { user, family, families, members, activeMember, signOut, setFamily } = useAuth();
   const navigate = useNavigate();
 
   if (!user || !activeMember) return null;
