@@ -24,9 +24,15 @@ export function WorkDashboard() {
     if (!activeMember || !family) return;
 
     let query = supabase
-      .from('tasks')
-      .select('*')
-      .order('created_at', { ascending: false });
+  .from('tasks')
+  .select(`
+    *,
+    members!inner(
+      family_id
+    )
+  `)
+  .eq('members.family_id', family.id)
+  .order('created_at', { ascending: false });
 
 
     if (!isOwner) {
