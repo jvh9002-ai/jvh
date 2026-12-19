@@ -103,13 +103,30 @@ export function ProfileScreen() {
 <Card
   className="p-6 rounded-3xl border border-gray-100 shadow-md hover:shadow-lg transition-all cursor-pointer"
   onClick={() => {
+
+  if (family?.mode === 'work') {
+
+    // Work → Family
+    if (familyWorkspace) {
+      localStorage.setItem('activeWorkspaceId', familyWorkspace.id);
+      setFamily(familyWorkspace);
+      navigate('/dashboard');
+    }
+
+  } else {
+
+    // Family → Work
     if (workSpace) {
       localStorage.setItem('activeWorkspaceId', workSpace.id);
-      navigate('/workspace');
+      setFamily(workSpace);
+      navigate('/dashboard');
     } else {
       navigate('/workspace/create');
     }
-  }}
+
+  }
+
+}}
 >
   <div className="flex items-center gap-3">
     <Briefcase className="text-teal-600" size={20} />
