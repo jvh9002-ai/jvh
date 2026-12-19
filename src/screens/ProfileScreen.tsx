@@ -115,14 +115,16 @@ export function ProfileScreen() {
     <Briefcase className="text-teal-600" size={20} />
 
     <div>
-      <h3 className="font-bold text-gray-900">
-        Work Mode
-      </h3>
+     <h3 className="font-bold text-gray-900">
+  {family?.mode === 'work' ? 'Family Mode' : 'Work Mode'}
+</h3>
 
-     <p className="text-sm text-gray-500">
-  {workSpace
-    ? 'Open your business workspace'
-    : 'Create your business workspace'}
+<p className="text-sm text-gray-500">
+  {family?.mode === 'work'
+    ? 'Open your family workspace'
+    : workSpace
+      ? 'Open your business workspace'
+      : 'Create your business workspace'}
 </p>
     </div>
 
