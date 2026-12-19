@@ -48,7 +48,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 setFamilies(allFamilies);
 
 if (allFamilies.length > 0) {
-  const firstFamily = allFamilies[0];
+  const savedWorkspaceId = localStorage.getItem('activeWorkspaceId');
+
+const firstFamily =
+  allFamilies.find((f) => f.id === savedWorkspaceId) || allFamilies[0];
 
   setFamily(firstFamily);
 
