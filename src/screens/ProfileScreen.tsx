@@ -101,11 +101,14 @@ export function ProfileScreen() {
 {/* Work Mode */}
 <Card
   className="p-6 rounded-3xl border border-gray-100 shadow-md hover:shadow-lg transition-all cursor-pointer"
-  onClick={() =>
-  workSpace
-    ? navigate('/dashboard')
-    : navigate('/workspace/create')
-}
+  onClick={() => {
+    if (workSpace) {
+      localStorage.setItem('activeWorkspaceId', workSpace.id);
+      navigate('/workspace');
+    } else {
+      navigate('/workspace/create');
+    }
+  }}
 >
   <div className="flex items-center gap-3">
     <Briefcase className="text-teal-600" size={20} />
