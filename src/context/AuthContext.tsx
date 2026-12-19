@@ -7,6 +7,8 @@ interface AuthState {
   user: User | null;
   session: Session | null;
   family: Family | null;
+  setFamily: (family: Family | null) => void;
+  families: Family[];
   members: Member[];
   activeMember: Member | null;
   loading: boolean;
@@ -25,32 +27,49 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [family, setFamily] = useState<Family | null>(null);
+  const [families, setFamilies] = useState<Family[]>([]);
   const [members, setMembers] = useState<Member[]>([]);
   const [activeMember, setActiveMemberState] = useState<Member | null>(null);
   const [loading, setLoading] = useState(true);
   const [authInitialized, setAuthInitialized] = useState(false);
 
   const loadFamilyData = async (userId: string) => {
-    const { data: fam } = await supabase
-      .from('families')
-      .select('*')
-      .eq('owner_id', userId)
-      .maybeSingle();
-
-    setFamily(fam as Family | null);
-
-    if (fam) {
-      const { data: mems } = await supabase
-        .from('members')
-        .select('*')
-        .eq('family_id', fam.id)
+  const { data: fams } = await supabase
+    .from('families')
+    .select('*')
+    .eq('owner_id', userId)
         .order('created_at', { ascending: true });
-      setMembers((mems as Member[]) || []);
-    } else {
-      setMembers([]);
-    }
-  };
+    console.log("USER FAMILY DATA:", fams);
+    console.log("FIRST FAMILY:", fams?.[0]);
+    
 
+  const allFamilies = (fams as Family[]) || [];
+
+setFamilies(allFamilies);
+
+if (allFamilies.length > 0) {
+  const savedWorkspaceId = localStorage.getItem('activeWorkspaceId');
+
+const firstFamily =
+  allFamilies.find((f) => f.id === savedWorkspaceId) || allFamilies[0];
+
+  setFamily(firstFamily);
+
+  const { data: mems } = await supabase
+    .from('members')
+    .select('*')
+    .eq('family_id', firstFamily.id)
+    .order('created_at', { ascending: true });
+
+  setMembers((mems as Member[]) || []);
+  if (mems && mems.length > 0) {
+  setActiveMemberState(mems[0] as Member);
+}
+} else {
+  setFamily(null);
+  setMembers([]);
+}
+};
   const refreshFamily = async () => {
     if (user) {
       await loadFamilyData(user.id);
@@ -134,6 +153,7 @@ password: password.trim(),
   const signOut = async () => {
     await supabase.auth.signOut();
     setFamily(null);
+    setFamilies([]);
     setMembers([]);
     setActiveMemberState(null);
   };
@@ -148,6 +168,8 @@ password: password.trim(),
         user,
         session,
         family,
+        setFamily,
+        families,
         members,
         activeMember,
         loading,

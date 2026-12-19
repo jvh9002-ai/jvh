@@ -6,8 +6,12 @@ import { UniversalHeader } from '@/components/UniversalHeader';
 import { Spinner } from '@/components/ui';
 
 export function AppLayout() {
-  const { user, loading, family, activeMember, members, setActiveMember, authInitialized } = useAuth();
+  const { user, loading, family, families, activeMember, members, setActiveMember, authInitialized } = useAuth();
   const navigate = useNavigate();
+  console.log("USER FAMILIES DETAIL:", JSON.stringify(families, null, 2));
+  console.log("APP FAMILY:", family);
+console.log("APP MEMBERS:", members);
+console.log("APP ACTIVE MEMBER:", activeMember);
   const [memberLoading, setMemberLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('dashboard');
 
@@ -53,7 +57,11 @@ if (!family || !family.is_onboarded) {
 }
 
 if (!activeMember) {
-  return null;
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <Spinner className="h-8 w-8" />
+    </div>
+  );
 }
   return (
     <div className="flex min-h-screen bg-gray-50">

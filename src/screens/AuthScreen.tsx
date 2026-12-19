@@ -21,7 +21,7 @@ export function AuthScreen() {
   useEffect(() => {
 
     if (user) {
-      navigate('/setup');
+      navigate('/workspace');
     }
 
   }, [user, navigate]);

@@ -2,10 +2,10 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { TopBar } from '@/components/Sidebar';
 import { Card, Button, Badge } from '@/components/ui';
-import { User, Settings, LogOut, Plus, Users, Mail, Calendar, Award, ChevronRight } from 'lucide-react';
+import { User, Settings, LogOut, Plus, Users, Mail, Calendar, Award, ChevronRight, Briefcase } from 'lucide-react';
 
 export function ProfileScreen() {
-  const { user, family, members, activeMember, signOut } = useAuth();
+ const { user, family, families, members, activeMember, signOut } = useAuth();
   const navigate = useNavigate();
 
   if (!user || !activeMember) return null;
@@ -16,6 +16,7 @@ export function ProfileScreen() {
   };
 
   const isParent = activeMember.role === 'parent';
+  const workSpace = families.find((f) => f.mode === 'work');
   const roleColors: Record<string, string> = {
     parent: 'bg-teal-50 text-teal-700',
     child: 'bg-pink-50 text-pink-700',
@@ -97,8 +98,33 @@ export function ProfileScreen() {
             </Button>
           )}
         </Card>
+{/* Work Mode */}
+<Card
+  className="p-6 rounded-3xl border border-gray-100 shadow-md hover:shadow-lg transition-all cursor-pointer"
+  onClick={() =>
+  workSpace
+    ? navigate('/dashboard')
+    : navigate('/workspace/create')
+}
+>
+  <div className="flex items-center gap-3">
+    <Briefcase className="text-teal-600" size={20} />
 
-        {/* Account details */}
+    <div>
+      <h3 className="font-bold text-gray-900">
+        Work Mode
+      </h3>
+
+     <p className="text-sm text-gray-500">
+  {workSpace
+    ? 'Open your business workspace'
+    : 'Create your business workspace'}
+</p>
+    </div>
+
+    <ChevronRight className="ml-auto text-gray-300" size={18} />
+  </div>
+</Card>        {/* Account details */}
         <Card className="p-6 rounded-3xl border border-gray-100 shadow-md hover:shadow-lg transition-all">
           <h3 className="font-bold text-gray-900 mb-4">Account Details</h3>
           <div className="space-y-3">

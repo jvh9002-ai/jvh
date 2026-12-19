@@ -77,7 +77,7 @@ export function ParentDashboard() {
     });
 
 
-  },[family,members]);
+  },[family,members,activeMember]);
 
 
 
@@ -98,7 +98,7 @@ export function ParentDashboard() {
 
     setActiveMember(m);
 
-    navigate('/tasks');
+    
 
   };
 
@@ -112,11 +112,26 @@ export function ParentDashboard() {
   title=""
   right={
     <div className="flex items-center gap-2 px-1">
-      <select className="bg-white border border-gray-200 text-gray-700 text-xs sm:text-sm rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm">
-        <option value="">Vijay (Admin)</option>
-        <option value="hardik">Hardik</option>
-        <option value="hetal">Hetal</option>
-      </select>
+      <select
+  value={activeMember?.id || ""}
+  onChange={(e) => {
+    const member = members.find(
+      (m) => m.id === e.target.value
+    );
+
+    if (member) {
+      setActiveMember(member);
+      navigate('/tasks');
+    }
+  }}
+  className="bg-white border border-gray-200 text-gray-700 text-xs sm:text-sm rounded-lg px-2.5 py-1.5 focus:outline-none text focus:ring-2 focus:ring-emerald-500 shadow-sm"
+>
+  {members.map((m) => (
+    <option key={m.id} value={m.id}>
+      {m.name}
+    </option>
+  ))}
+</select>
     </div>
   }
 />
