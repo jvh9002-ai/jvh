@@ -21,6 +21,8 @@ const categories: { value: TaskCategory; label: string; emoji: string }[] = [
 
 export function TasksScreen() {
   const { activeMember, members, family } = useAuth();
+
+const isWorkMode = family?.mode === 'work';
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
   const [showAdd, setShowAdd] = useState(false);
@@ -33,7 +35,12 @@ export function TasksScreen() {
   useEffect(() => {
     if (!currentMember) return;
     setLoading(true);
-    supabase.from('tasks').select('*').eq('member_id', currentMember.id).order('created_at', { ascending: false })
+    supabase
+  .from('tasks')
+  .select('*')
+  .eq('member_id', currentMember.id)
+  .eq('workspace_id', family?.id)
+  .order('created_at', { ascending: false })
       .then(({ data }) => { setTasks((data as Task[]) || []); setLoading(false); });
   }, [currentMember]);
 
