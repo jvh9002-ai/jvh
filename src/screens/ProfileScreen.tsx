@@ -5,7 +5,7 @@ import { Card, Button, Badge } from '@/components/ui';
 import { User, Settings, LogOut, Plus, Users, Mail, Calendar, Award, ChevronRight, Briefcase } from 'lucide-react';
 
 export function ProfileScreen() {
- const { user, family, families, members, activeMember, signOut, setFamily } = useAuth();
+ const { user, family, families, members, activeMember, signOut, switchWorkspace } = useAuth();
   const navigate = useNavigate();
 
   if (!user || !activeMember) return null;
@@ -102,14 +102,14 @@ export function ProfileScreen() {
 {/* Work Mode */}
 <Card
   className="p-6 rounded-3xl border border-gray-100 shadow-md hover:shadow-lg transition-all cursor-pointer"
-  onClick={() => {
+  onClick={async () => {
 
   if (family?.mode === 'work') {
 
     // Work → Family
     if (familyWorkspace) {
       localStorage.setItem('activeWorkspaceId', familyWorkspace.id);
-      setFamily(familyWorkspace);
+      await switchWorkspace(familyWorkspace);
       navigate('/dashboard');
     }
 
@@ -118,7 +118,7 @@ export function ProfileScreen() {
     // Family → Work
     if (workSpace) {
       localStorage.setItem('activeWorkspaceId', workSpace.id);
-      setFamily(workSpace);
+     await switchWorkspace(workSpace);
       navigate('/dashboard');
     } else {
       navigate('/workspace/create');
