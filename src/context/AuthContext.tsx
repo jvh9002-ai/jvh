@@ -8,6 +8,7 @@ interface AuthState {
   session: Session | null;
   family: Family | null;
   setFamily: (family: Family | null) => void;
+  switchWorkspace: (workspace: Family) => Promise<void>;
   families: Family[];
   members: Member[];
   activeMember: Member | null;
@@ -70,7 +71,27 @@ const firstFamily =
   setMembers([]);
 }
 };
-  const refreshFamily = async () => {
+  const switchWorkspace = async (workspace: Family) => {
+  localStorage.setItem('activeWorkspaceId', workspace.id);
+
+  setFamily(workspace);
+
+  const { data: mems } = await supabase
+    .from('members')
+    .select('*')
+    .eq('family_id', workspace.id)
+    .order('created_at', { ascending: true });
+
+  const workspaceMembers = (mems as Member[]) || [];
+
+  setMembers(workspaceMembers);
+
+  setActiveMemberState(
+    workspaceMembers.length > 0 ? workspaceMembers[0] : null
+  );
+};
+
+const refreshFamily = async () => {
     if (user) {
       await loadFamilyData(user.id);
     }
@@ -169,6 +190,7 @@ password: password.trim(),
         session,
         family,
         setFamily,
+        switchWorkspace,
         families,
         members,
         activeMember,
