@@ -37,7 +37,7 @@ useEffect(() => {
   const isParent = activeMember?.role === 'parent';
 
   useEffect(() => {
-    if (!currentMember) return;
+    if (!currentMember || !family) return;
     setLoading(true);
     supabase
   .from('tasks')
