@@ -294,13 +294,14 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. Brush Teeth / Homework / Sales Call"
+              placeholder="Enter work task title"
               className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none"
               required
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
+            {!isWorkMode && (
             <div>
               <label className="block text-xs font-bold text-gray-700 mb-1">
                 Reward Points
@@ -314,6 +315,7 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
                 required
               />
             </div>
+      )}
 
             <div>
               <label className="block text-xs font-bold text-gray-700 mb-1">
