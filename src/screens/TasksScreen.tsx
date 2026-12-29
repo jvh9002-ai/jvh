@@ -28,7 +28,11 @@ const isWorkMode = family?.mode === 'work';
   const [showAdd, setShowAdd] = useState(false);
   const [filter, setFilter] = useState<string>('all');
   const [memberId, setMemberId] = useState(activeMember?.id ?? '');
-
+useEffect(() => {
+  if (activeMember) {
+    setMemberId(activeMember.id);
+  }
+}, [activeMember]);
   const currentMember = members.find((m) => m.id === memberId) || activeMember;
   const isParent = activeMember?.role === 'parent';
 
@@ -42,7 +46,7 @@ const isWorkMode = family?.mode === 'work';
   .eq('workspace_id', family?.id)
   .order('created_at', { ascending: false })
       .then(({ data }) => { setTasks((data as Task[]) || []); setLoading(false); });
- }, [currentMember, family]);
+ }, [currentMember, family?.id]);
   const toggleTask = async (task: Task) => {
     const newStatus = task.status === 'completed' ? 'pending' : 'completed';
     
