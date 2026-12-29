@@ -29,14 +29,18 @@ export function Sidebar({ role }: { role: string }) {
       path: '/tasks',
     },
     {
-      id: 'rewards',
-      label: '🎁 Rewards',
-      path: '/rewards',
+     !isWorkMode && {
+  id: 'rewards',
+  label: '🎁 Rewards',
+  path: '/rewards',
+},
     },
     {
-      id: 'growth',
-      label: '📈 Growth',
-      path: '/growth',
+      !isWorkMode && {
+  id: 'growth',
+  label: '📈 Growth',
+  path: '/growth',
+},
     },
     {
       id: 'aicoach',
