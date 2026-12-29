@@ -120,6 +120,7 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
             status: 'pending',
             due_date: dateString,
             assigned_by: adminMemberId || null,
+            workspace_id: familyId,
           });
         }
       }
