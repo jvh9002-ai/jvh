@@ -294,7 +294,7 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Enter work task title"
+              placeholder="e.g. Delivery, Patient Medicine, Customer Follow-up"
               className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none"
               required
             />
