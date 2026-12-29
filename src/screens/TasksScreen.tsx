@@ -34,7 +34,10 @@ useEffect(() => {
   }
 }, [activeMember]);
   const currentMember = members.find((m) => m.id === memberId) || activeMember;
-  const isParent = activeMember?.role === 'parent';
+  const canCreateTask =
+  isWorkMode
+    ? activeMember?.role === 'owner'
+    : activeMember?.role === 'parent';
 
   useEffect(() => {
     if (!currentMember || !family) return;
