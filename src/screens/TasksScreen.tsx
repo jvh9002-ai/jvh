@@ -249,6 +249,7 @@ if (family && parent) {
               .then(({ data }) => setTasks((data as Task[]) || []));
           }
         }}
+        isWorkMode={isWorkMode}
       />
     </div>
   );
