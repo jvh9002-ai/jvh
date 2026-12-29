@@ -114,6 +114,7 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
           // Database Schema Mismatch Fixed Here:
           tasksToInsert.push({
             member_id: memberId,
+            workspace_id: familyId,
             title,
             category: category || 'personal',
             points,
