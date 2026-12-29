@@ -15,6 +15,7 @@ interface BulkTaskModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSuccess: () => void;
+  isWorkMode: boolean;
 }
 
 type ModeType = 'single' | 'weekly' | 'monthly' | 'custom';
@@ -26,6 +27,7 @@ export const BulkTaskModal: React.FC<BulkTaskModalProps> = ({
   isOpen,
   onClose,
   onSuccess,
+  isWorkMode,
 }) => {
   const [selectedMemberId, setSelectedMemberId] = useState<string>('ALL');
   const [title, setTitle] = useState('');
