@@ -136,10 +136,14 @@ if (family && parent) {
   return (
     <div className="min-h-screen">
       <TopBar
-        title="Tasks"
-        subtitle={isParent ? 'Create and assign tasks to family members' : 'Your tasks and missions'}
-        right={
-          isParent ? (
+  title="Tasks"
+  subtitle={
+    canCreateTask
+      ? (isWorkMode ? 'Create and assign work tasks' : 'Create and assign family tasks')
+      : 'Your tasks and missions'
+  }
+  right={
+    canCreateTask ? (
             <Button
   onClick={() => setShowAdd(true)}
   className="rounded-xl shadow-sm hover:shadow-md transition-all"
@@ -151,8 +155,8 @@ if (family && parent) {
       />
 
       <div className="px-5 lg:px-8 pb-8 space-y-4">
-        {/* Member selector (parent only) */}
-        {isParent && members.length > 0 && (
+       {/* Member selector (owner/parent only) */}
+{canCreateTask && members.length > 0 && (
           <Card className="p-4">
             <label className="block text-sm font-medium text-gray-700 mb-2">Viewing tasks for</label>
             <div className="flex flex-wrap gap-2">
