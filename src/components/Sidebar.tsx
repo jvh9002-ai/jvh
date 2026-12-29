@@ -28,20 +28,18 @@ export function Sidebar({ role }: { role: string }) {
       label: '✅ Tasks',
       path: '/tasks',
     },
-    {
-     !isWorkMode && {
+   {
   id: 'rewards',
   label: '🎁 Rewards',
   path: '/rewards',
+  hideInWork: true,
 },
-    },
     {
-      !isWorkMode && {
   id: 'growth',
   label: '📈 Growth',
   path: '/growth',
+  hideInWork: true,
 },
-    },
     {
       id: 'aicoach',
       label: '🤖 AI Coach',
