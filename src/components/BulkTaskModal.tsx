@@ -159,6 +159,7 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
         </div>
 
         {/* Task Library */}
+        {!isWorkMode && (
         <div className="mt-4">
           <label className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 block flex items-center gap-1">
             <Sparkles className="w-4 h-4 text-amber-500" /> Readymade Task Library
