@@ -283,6 +283,7 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
   </button>
 ))}          </div>
         </div>
+      )}
 
         <form onSubmit={handleCreateBulkTasks} className="mt-6 space-y-4">
           <div>
