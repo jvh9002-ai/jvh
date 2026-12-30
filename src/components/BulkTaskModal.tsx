@@ -34,6 +34,8 @@ export const BulkTaskModal: React.FC<BulkTaskModalProps> = ({
   const [category, setCategory] = useState<string>('personal');
   const [points, setPoints] = useState<number>(10);
   const [taskTime, setTaskTime] = useState('');
+  const [location, setLocation] = useState('');
+  const [notes, setNotes] = useState('');
   const [mode, setMode] = useState<ModeType>('weekly');
   const [workRepeat, setWorkRepeat] = useState('once');
   const [startDate, setStartDate] = useState<string>(new Date().toISOString().split('T')[0]);
@@ -312,6 +314,33 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
     title="Select time (example: 10:30 AM)"
     value={taskTime}
     onChange={(e) => setTaskTime(e.target.value)}
+    className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none"
+  />
+</div>
+          <div>
+  <label className="block text-xs font-bold text-gray-700 mb-1">
+    📍 Location
+  </label>
+
+  <input
+    type="text"
+    value={location}
+    onChange={(e) => setLocation(e.target.value)}
+    placeholder="e.g. ABC Hospital"
+    className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none"
+  />
+</div>
+
+<div>
+  <label className="block text-xs font-bold text-gray-700 mb-1">
+    📝 Notes
+  </label>
+
+  <textarea
+    rows={3}
+    value={notes}
+    onChange={(e) => setNotes(e.target.value)}
+    placeholder="e.g. Collect payment"
     className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none"
   />
 </div>
