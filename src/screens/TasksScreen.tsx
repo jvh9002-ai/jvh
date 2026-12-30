@@ -231,7 +231,6 @@ if (family && parent) {
                   <p className="text-xs text-gray-400">{cat?.emoji} {task.category}</p>
                 </div>
                 {!isWorkMode && (
- {!isWorkMode && (
   <Badge color="bg-amber-50 text-amber-700 shadow-sm">
     ⭐ {task.points} pts
   </Badge>
