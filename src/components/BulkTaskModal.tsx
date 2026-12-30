@@ -122,6 +122,7 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
             points,
             status: 'pending',
             due_date: dateString,
+            task_time: taskTime || null,
             assigned_by: adminMemberId || null,
             workspace_id: familyId,
           });
