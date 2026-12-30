@@ -14,7 +14,7 @@ import { ProfileScreen } from './screens/ProfileScreen';
 import { NotificationsScreen } from './screens/NotificationsScreen';
 import { CreateWorkspaceScreen } from './screens/CreateWorkspaceScreen';
 import { WorkspaceHubScreen } from './screens/WorkspaceHubScreen';
-import { AddStaffScreen } from './screens/AddStaffScreen';
+import AddStaffScreen from './screens/AddStaffScreen';
 function ScrollToTop() {
   const { pathname } = useLocation();
   
