@@ -351,7 +351,35 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
               </select>
             </div>
           </div>
+{isWorkMode && (
+  <div>
+    <label className="block text-xs font-bold text-gray-700 mb-2">
+      🔁 Repeat
+    </label>
 
+    <div className="grid grid-cols-4 gap-2">
+      {[
+        { id: 'once', label: 'Once' },
+        { id: 'daily', label: 'Daily' },
+        { id: 'weekly', label: 'Weekly' },
+        { id: 'monthly', label: 'Monthly' },
+      ].map((opt) => (
+        <button
+          key={opt.id}
+          type="button"
+          onClick={() => setWorkRepeat(opt.id)}
+          className={`py-2 px-3 text-xs font-semibold rounded-xl border transition ${
+            workRepeat === opt.id
+              ? 'bg-indigo-600 text-white border-indigo-600'
+              : 'bg-gray-50 text-gray-700 border-gray-200'
+          }`}
+        >
+          {opt.label}
+        </button>
+      ))}
+    </div>
+  </div>
+)}
           {/* 4 Scheduling Options */}
           <div>
             <label className="block text-xs font-bold text-gray-700 mb-2 flex items-center gap-1">
