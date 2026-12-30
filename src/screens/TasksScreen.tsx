@@ -241,6 +241,17 @@ if (family && parent) {
     🔁 {task.repeat_type}
   </p>
 )}
+                  {task.location && (
+  <p className="text-xs text-gray-500">
+    📍 {task.location}
+  </p>
+)}
+
+{task.notes && (
+  <p className="text-xs text-gray-500">
+    📝 {task.notes}
+  </p>
+)}
                   <p className="text-xs text-gray-400">{cat?.emoji} {task.category}</p>
                 </div>
                 {!isWorkMode && (
