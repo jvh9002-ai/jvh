@@ -13,8 +13,19 @@ export function WorkDashboard() {
 
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
+  const pendingTasks = tasks.filter(
+  (t) => t.status !== 'completed'
+);
 
-  const isOwner = activeMember?.role === 'parent';
+const completedToday = tasks.filter(
+  (t) =>
+    t.status === 'completed' &&
+    t.completed_at?.startsWith(new Date().toISOString().split('T')[0])
+);
+
+  const isOwner =
+  activeMember?.role === 'owner' ||
+  activeMember?.role === 'parent';
   const staffMembers = members.filter(
   (m) => m.id !== activeMember?.id
 );
@@ -88,6 +99,38 @@ export function WorkDashboard() {
 
 
       <div className="px-5 lg:px-8 pb-8 space-y-5">
+        {isOwner && (
+  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+    <Card className="p-4 rounded-2xl">
+      <p className="text-sm text-gray-500">
+        👥 Team Members
+      </p>
+      <p className="text-2xl font-bold">
+        {staffMembers.length}
+      </p>
+    </Card>
+
+    <Card className="p-4 rounded-2xl">
+      <p className="text-sm text-gray-500">
+        ⏳ Pending Tasks
+      </p>
+      <p className="text-2xl font-bold">
+        {pendingTasks.length}
+      </p>
+    </Card>
+
+    <Card className="p-4 rounded-2xl">
+      <p className="text-sm text-gray-500">
+        ✅ Completed Today
+      </p>
+      <p className="text-2xl font-bold">
+        {completedToday.length}
+      </p>
+    </Card>
+
+  </div>
+)}
 
 
         {isOwner && (
