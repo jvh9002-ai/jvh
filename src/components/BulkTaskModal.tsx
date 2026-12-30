@@ -33,7 +33,7 @@ export const BulkTaskModal: React.FC<BulkTaskModalProps> = ({
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState<string>('personal');
   const [points, setPoints] = useState<number>(10);
-  
+  const [taskTime, setTaskTime] = useState('');
   const [mode, setMode] = useState<ModeType>('weekly');
   const [startDate, setStartDate] = useState<string>(new Date().toISOString().split('T')[0]);
   const [endDate, setEndDate] = useState<string>(new Date().toISOString().split('T')[0]);
@@ -299,6 +299,7 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
               required
             />
           </div>
+          
 
           <div className="grid grid-cols-2 gap-4">
             {!isWorkMode && (
