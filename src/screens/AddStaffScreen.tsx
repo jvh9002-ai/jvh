@@ -1,1 +1,63 @@
 
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Card, Button } from '@/components/ui';
+
+export default function AddStaffScreen() {
+
+  const navigate = useNavigate();
+
+  const [name, setName] = useState('');
+  const [role, setRole] = useState('');
+
+  const saveMember = () => {
+
+    console.log({
+      name,
+      role,
+    });
+
+    navigate('/dashboard');
+  };
+
+
+  return (
+    <div className="min-h-screen p-5">
+
+      <Card className="p-5 rounded-2xl">
+
+        <h2 className="text-xl font-bold mb-4">
+          Add Team Member
+        </h2>
+
+        <p className="text-sm text-gray-500 mb-5">
+          Add staff or team members.
+        </p>
+
+
+        <input
+          className="w-full border rounded-xl p-3 mb-3"
+          placeholder="Member Name"
+          value={name}
+          onChange={(e)=>setName(e.target.value)}
+        />
+
+
+        <input
+          className="w-full border rounded-xl p-3 mb-5"
+          placeholder="Role (Staff, Driver, Manager...)"
+          value={role}
+          onChange={(e)=>setRole(e.target.value)}
+        />
+
+
+        <Button onClick={saveMember}>
+          Save Member
+        </Button>
+
+
+      </Card>
+
+    </div>
+  );
+}
