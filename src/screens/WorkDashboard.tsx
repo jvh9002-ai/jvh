@@ -13,6 +13,7 @@ export function WorkDashboard() {
 
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
+  const [activities, setActivities] = useState<any[]>([]);
   const pendingTasks = tasks.filter(
   (t) => t.status !== 'completed'
 );
@@ -54,6 +55,18 @@ const completedToday = tasks.filter(
       setTasks((data as Task[]) || []);
       setLoading(false);
     });
+    const loadActivity = async () => {
+  const { data } = await supabase
+    .from('activity_logs')
+    .select('*')
+    .eq('family_id', family.id)
+    .order('created_at', { ascending: false })
+    .limit(5);
+
+  setActivities(data || []);
+};
+
+loadActivity();
 
   }, [activeMember, family, isOwner]);
 
@@ -230,7 +243,44 @@ const completedToday = tasks.filter(
 
         </Card>
 
+<Card className="p-5 rounded-2xl">
 
+  <h3 className="font-bold text-gray-900 mb-4">
+    Recent Activity
+  </h3>
+
+  {activities.length === 0 ? (
+
+    <p className="text-sm text-gray-400">
+      No recent activity.
+    </p>
+
+  ) : (
+
+    <div className="space-y-3">
+
+      {activities.map((item) => (
+        <div
+          key={item.id}
+          className="p-3 rounded-xl bg-gray-50"
+        >
+
+          <p className="text-sm font-semibold">
+            {item.description}
+          </p>
+
+          <p className="text-xs text-gray-500">
+            {new Date(item.created_at).toLocaleString()}
+          </p>
+
+        </div>
+      ))}
+
+    </div>
+
+  )}
+
+</Card>
       </div>
 
     </div>
