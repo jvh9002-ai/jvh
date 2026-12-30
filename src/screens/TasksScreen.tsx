@@ -236,6 +236,11 @@ if (family && parent) {
     })}
   </p>
 )}
+                  {task.repeat_type && task.repeat_type !== 'once' && (
+  <p className="text-xs text-gray-500">
+    🔁 {task.repeat_type}
+  </p>
+)}
                   <p className="text-xs text-gray-400">{cat?.emoji} {task.category}</p>
                 </div>
                 {!isWorkMode && (
