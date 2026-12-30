@@ -161,8 +161,8 @@ loadActivity();
                 <p className="text-sm text-blue-100">
                   Team members: {staffMembers.length}
                 </p>
-               <Button
-  onClick={() => navigate('/family/add')}
+              <Button
+  onClick={() => navigate('/work/add-staff')}
 >
   + Add Staff
 </Button>
