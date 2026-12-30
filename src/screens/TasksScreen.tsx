@@ -111,14 +111,14 @@ if (existing) {
       }
       // Create notification for parent/admin
 
-const parent = members.find(
-  (m) => m.role === 'parent'
-);
+const receiver = isWork
+  ? members.find((m) => m.role === 'owner')
+  : members.find((m) => m.role === 'parent');
 
 if (family && parent) {
   await supabase.from('notifications').insert({
     family_id: family.id,
-    receiver_member_id: parent.id,
+    receiver_member_id: receiver.id,
     sender_member_id: currentMember.id,
     task_id: task.id,
     type: 'task_completed',
