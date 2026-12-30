@@ -228,9 +228,12 @@ if (family && parent) {
                   <p className={`text-sm font-medium ${task.status === 'completed' ? 'text-gray-400 line-through' : 'text-gray-800'}`}>
                     {task.title}
                   </p>
-                  {task.task_time && (
+                {task.task_time && (
   <p className="text-xs text-gray-500">
-    ⏰ {task.task_time}
+    ⏰ {new Date(`1970-01-01T${task.task_time}`).toLocaleTimeString([], {
+      hour: '2-digit',
+      minute: '2-digit',
+    })}
   </p>
 )}
                   <p className="text-xs text-gray-400">{cat?.emoji} {task.category}</p>
