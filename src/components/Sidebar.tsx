@@ -14,7 +14,8 @@ export function Sidebar({ role }: { role: string }) {
   const members = auth?.members || [];
   const setActiveMember = auth?.setActiveMember;
   const currentFamily = auth?.family || auth?.currentFamily;
-  const signOut = auth?.signOut;
+    const signOut = auth?.signOut;
+  const isWorkMode = currentFamily?.mode === 'work';
 
 
   const menuItems = [
@@ -186,7 +187,9 @@ export function Sidebar({ role }: { role: string }) {
         <nav className="space-y-1">
 
 
-          {menuItems.map((item)=>{
+          {menuItems
+  .filter((item) => !(isWorkMode && item.hideInWork))
+  .map((item) => {
 
 
             const active =
