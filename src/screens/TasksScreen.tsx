@@ -76,8 +76,14 @@ useEffect(() => {
     );
 
     if (newStatus === 'completed' && currentMember) {
+      const isWork = family?.mode === 'work';
       const newPoints = currentMember.points + task.points;
-      await supabase.from('members').update({ points: newPoints }).eq('id', currentMember.id);
+     if (!isWork) {
+  await supabase
+    .from('members')
+    .update({ points: newPoints })
+    .eq('id', currentMember.id);
+}
 const today = new Date().toISOString().split('T')[0];
 
 const { data: existing } = await supabase
@@ -117,7 +123,9 @@ if (family && parent) {
     task_id: task.id,
     type: 'task_completed',
     title: 'Task Completed ✅',
-    message: `${currentMember.name} completed "${task.title}" and earned ${task.points} points.`,
+   message: isWork
+  ? `${currentMember.name} completed "${task.title}".`
+  : `${currentMember.name} completed "${task.title}" and earned ${task.points} points.`,
   });
 }
     } else if (currentMember) {
