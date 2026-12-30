@@ -228,6 +228,11 @@ if (family && parent) {
                   <p className={`text-sm font-medium ${task.status === 'completed' ? 'text-gray-400 line-through' : 'text-gray-800'}`}>
                     {task.title}
                   </p>
+                  {task.task_time && (
+  <p className="text-xs text-gray-500">
+    ⏰ {task.task_time}
+  </p>
+)}
                   <p className="text-xs text-gray-400">{cat?.emoji} {task.category}</p>
                 </div>
                 {!isWorkMode && (
