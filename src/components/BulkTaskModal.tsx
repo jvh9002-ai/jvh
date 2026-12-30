@@ -413,8 +413,7 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
   </div>
 )}
           {!isWorkMode && (
-          {/* 4 Scheduling Options */}
-          <div>
+                   <div>
             <label className="block text-xs font-bold text-gray-700 mb-2 flex items-center gap-1">
               <Calendar className="w-4 h-4 text-indigo-600" /> Schedule Duration Option
             </label>
@@ -440,7 +439,7 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
               ))}
             </div>
           </div>
-)}
+        )}
           {mode === 'custom' && (
             <div className="grid grid-cols-2 gap-4 bg-indigo-50/50 p-3 rounded-xl border border-indigo-100">
               <div>
