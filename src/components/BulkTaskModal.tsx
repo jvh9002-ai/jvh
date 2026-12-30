@@ -127,6 +127,8 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
             due_date: dateString,
             task_time: taskTime || null,
             repeat_type: isWorkMode ? workRepeat : mode,
+            location: location || null,
+            notes: notes || null,
             assigned_by: adminMemberId || null,
             workspace_id: familyId,
           });
