@@ -2,6 +2,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Card, Button } from '@/components/ui';
+import { useAuth } from '@/context/AuthContext';
+import { supabase } from '@/lib/supabase';
 
 export default function AddStaffScreen() {
 
@@ -10,15 +12,27 @@ export default function AddStaffScreen() {
   const [name, setName] = useState('');
   const [role, setRole] = useState('');
 
-  const saveMember = () => {
+  const { family } = useAuth();
 
-    console.log({
+const saveMember = async () => {
+
+  if (!name || !role || !family) return;
+
+  const { error } = await supabase
+    .from('members')
+    .insert({
+      family_id: family.id,
       name,
       role,
     });
 
-    navigate('/dashboard');
-  };
+  if (error) {
+    console.log(error);
+    return;
+  }
+
+  navigate('/dashboard');
+};
 
 
   return (
