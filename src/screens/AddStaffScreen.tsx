@@ -16,24 +16,35 @@ export default function AddStaffScreen() {
 
 const saveMember = async () => {
 
-  if (!name || !role || !family) return;
+  console.log('Save clicked');
+  console.log('Family:', family);
 
-  const { error } = await supabase
+  if (!name || !role || !family) {
+    alert('Please fill all fields.');
+    return;
+  }
+
+  const { data, error } = await supabase
     .from('members')
     .insert({
       family_id: family.id,
       name,
       role,
-    });
+    })
+    .select();
+
+  console.log('Data:', data);
+  console.log('Error:', error);
 
   if (error) {
-    console.log(error);
+    alert(error.message);
     return;
   }
 
+  alert('Staff added successfully');
+
   navigate('/dashboard');
 };
-
 
   return (
     <div className="min-h-screen p-5">
