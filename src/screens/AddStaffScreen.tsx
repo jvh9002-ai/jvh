@@ -9,8 +9,8 @@ export default function AddStaffScreen() {
 
   const navigate = useNavigate();
 
-  const [name, setName] = useState('');
-  const [role, setRole] = useState('');
+ const [name, setName] = useState('');
+const [designation, setDesignation] = useState('');
 
   const { family } = useAuth();
 
@@ -19,18 +19,19 @@ const saveMember = async () => {
   console.log('Save clicked');
   console.log('Family:', family);
 
-  if (!name || !role || !family) {
-    alert('Please fill all fields.');
-    return;
-  }
+ if (!name || !designation || !family) {
+  alert('Please fill all fields.');
+  return;
+}
 
   const { data, error } = await supabase
     .from('members')
     .insert({
-      family_id: family.id,
-      name,
-      role,
-    })
+  family_id: family.id,
+  name,
+  role: 'staff',
+  designation,
+});
     .select();
 
   console.log('Data:', data);
@@ -68,12 +69,12 @@ const saveMember = async () => {
         />
 
 
-        <input
-          className="w-full border rounded-xl p-3 mb-5"
-          placeholder="Role (Staff, Driver, Manager...)"
-          value={role}
-          onChange={(e)=>setRole(e.target.value)}
-        />
+       <input
+  className="w-full border rounded-xl p-3 mb-5"
+  placeholder="Job / Designation (Driver, Polisher, Glass Worker...)"
+  value={designation}
+  onChange={(e)=>setDesignation(e.target.value)}
+/>
 
 
         <Button onClick={saveMember}>
