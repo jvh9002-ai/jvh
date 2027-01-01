@@ -24,15 +24,15 @@ const saveMember = async () => {
   return;
 }
 
-  const { data, error } = await supabase
-    .from('members')
-    .insert({
-  family_id: family.id,
-  name,
-  role: 'staff',
-  designation,
-});
-    .select();
+ const { data, error } = await supabase
+  .from('members')
+  .insert({
+    family_id: family.id,
+    name,
+    role: 'staff',
+    designation,
+  })
+  .select();
 
   console.log('Data:', data);
   console.log('Error:', error);
