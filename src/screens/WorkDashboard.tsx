@@ -199,13 +199,12 @@ loadActivity();
       </p>
     </div>
 
-    <Button
-      size="sm"
-      onClick={() => navigate(`/work/edit-staff/${member.id}`)}
-    >
-      Edit
-    </Button>
-
+   <Button
+  className="bg-white text-blue-600"
+  onClick={() => navigate(`/work/edit-staff/${member.id}`)}
+>
+  Edit
+</Button>
   </div>
 ))}  {teamMembers.length > 2 && (
   <p className="text-sm text-blue-100">
