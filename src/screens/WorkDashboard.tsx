@@ -139,7 +139,7 @@ loadActivity();
         👥 Team Members
       </p>
       <p className="text-2xl font-bold">
-        {staffMembers.length}
+        {teamMembers.length}
       </p>
     </Card>
 
@@ -177,8 +177,8 @@ loadActivity();
                   Business Mode
                 </h2>
 
-               <p className="text-sm text-blue-100 mb-3">
-  Team members: {teamMembers.length}
+              <p className="text-sm text-blue-100 mb-3">
+  Team Members ({teamMembers.length})
 </p>
 
 <div className="space-y-2">
