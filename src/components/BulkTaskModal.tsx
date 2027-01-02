@@ -135,7 +135,6 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
           });
         }
       }
-id="f4a8b1"
 
       if (tasksToInsert.length > 0) {
         const { error } = await supabase.from('tasks').insert(tasksToInsert);
