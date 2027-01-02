@@ -105,6 +105,24 @@ export default function EditStaffScreen() {
         <Button onClick={saveMember}>
           Save Changes
         </Button>
+        <div className="mt-8 border-t pt-6">
+
+  <h3 className="text-red-600 font-bold mb-2">
+    Danger Zone
+  </h3>
+
+  <p className="text-sm text-gray-500 mb-4">
+    Deleting this team member will permanently remove them.
+  </p>
+
+  <Button
+    className="bg-red-600 text-white hover:bg-red-700"
+    onClick={deleteMember}
+  >
+    Delete Team Member
+  </Button>
+
+</div>
 
 
       </Card>
