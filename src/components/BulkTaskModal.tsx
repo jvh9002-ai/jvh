@@ -85,22 +85,23 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
       let start = new Date(startDate);
       let totalDays = 1;
 
-      if (mode === 'single') {
-        totalDays = 1;
-        start = new Date(startDate);
-      } else if (mode === 'weekly') {
-        totalDays = 7;
-        start = new Date();
-      } else if (mode === 'monthly') {
-        totalDays = 30;
-        start = new Date();
-      } else if (mode === 'custom') {
-        const end = new Date(endDate);
-        const diffTime = Math.abs(end.getTime() - start.getTime());
-        totalDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
-      }
+      if (workRepeat === 'once') {
+  totalDays = 1;
+  start = new Date(startDate);
 
-      for (let i = 0; i < (mode === 'custom' ? 100 : totalDays); i++) {
+} else if (workRepeat === 'daily') {
+  totalDays = 1;
+  start = new Date(startDate);
+
+} else if (workRepeat === 'weekly') {
+  totalDays = 7;
+  start = new Date(startDate);
+
+} else if (workRepeat === 'monthly') {
+  totalDays = 30;
+  start = new Date(startDate);
+}
+      for (let i = 0; i < totalDays; i++) {
         const currentDate = new Date(start);
         currentDate.setDate(start.getDate() + i);
 
