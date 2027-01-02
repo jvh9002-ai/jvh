@@ -236,6 +236,15 @@ if (family && parent) {
                   <p className={`text-sm font-medium ${task.status === 'completed' ? 'text-gray-400 line-through' : 'text-gray-800'}`}>
                     {task.title}
                   </p>
+                  {task.due_date && (
+  <p className="text-xs text-gray-500">
+    📅 {new Date(task.due_date).toLocaleDateString([], {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    })}
+  </p>
+)}
                 {task.task_time && (
   <p className="text-xs text-gray-500">
     ⏰ {new Date(`1970-01-01T${task.task_time}`).toLocaleTimeString([], {
