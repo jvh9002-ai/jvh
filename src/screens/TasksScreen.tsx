@@ -244,6 +244,16 @@ if (family && parent) {
     })}
   </p>
 )}
+                  {task.status === 'completed' && task.completed_at && (
+  <p className="text-xs text-green-600">
+    ✅ Completed: {new Date(task.completed_at).toLocaleString([], {
+      day: '2-digit',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+    })}
+  </p>
+)}
                   {task.repeat_type && task.repeat_type !== 'once' && (
   <p className="text-xs text-gray-500">
     🔁 {task.repeat_type}
