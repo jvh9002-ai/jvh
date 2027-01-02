@@ -104,17 +104,6 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
       for (let i = 0; i < totalDays; i++) {
         const currentDate = new Date(start);
         currentDate.setDate(start.getDate() + i);
-const taskDateTime = new Date(
-  `${currentDate.toISOString().split('T')[0]}T${taskTime}`
-);
-
-const now = new Date();
-
-if (taskDateTime < now) {
-  alert("⚠️ This task date and time has already passed.");
-  setLoading(false);
-  return;
-}
         if (mode === 'custom' && currentDate > new Date(endDate)) {
           break;
         }
