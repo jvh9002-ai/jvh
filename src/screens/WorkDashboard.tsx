@@ -13,6 +13,7 @@ export function WorkDashboard() {
 
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
+  const [teamMembers, setTeamMembers] = useState<any[]>([]);
   const [activities, setActivities] = useState<any[]>([]);
   const pendingTasks = tasks.filter(
   (t) => t.status !== 'completed'
@@ -55,6 +56,24 @@ const completedToday = tasks.filter(
       setTasks((data as Task[]) || []);
       setLoading(false);
     });
+    const loadTeam = async () => {
+
+  const { data, error } = await supabase
+    .from('members')
+    .select('id, name, designation, role')
+    .eq('family_id', family.id)
+    .eq('role', 'staff');
+
+  if (error) {
+    console.log(error);
+    return;
+  }
+
+  setTeamMembers(data || []);
+
+};
+
+loadTeam();
     const loadActivity = async () => {
   const { data } = await supabase
     .from('activity_logs')
