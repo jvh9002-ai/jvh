@@ -15,6 +15,7 @@ import { NotificationsScreen } from './screens/NotificationsScreen';
 import { CreateWorkspaceScreen } from './screens/CreateWorkspaceScreen';
 import { WorkspaceHubScreen } from './screens/WorkspaceHubScreen';
 import AddStaffScreen from './screens/AddStaffScreen';
+import EditStaffScreen from './screens/EditStaffScreen';
 function ScrollToTop() {
   const { pathname } = useLocation();
   
@@ -38,6 +39,7 @@ export default function App() {
         <Route path="/workspace/create" element={<CreateWorkspaceScreen />} />
         <Route path="/workspace" element={<WorkspaceHubScreen />} />
 <Route path="/work/add-staff" element={<AddStaffScreen />} />
+<Route path="/work/edit-staff/:id" element={<EditStaffScreen />} />
 <Route path="/family/add" element={<FamilySetupScreen />} />
 
 <Route element={<AppLayout />}>
