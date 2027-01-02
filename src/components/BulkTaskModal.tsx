@@ -117,7 +117,6 @@ checkDate.setHours(
 
 if (checkDate < new Date()) {
   alert("⚠️ Task date and time already passed. Please select future date and time.");
-  setLoading(false);
   return;
 }
         if (mode === 'custom' && currentDate > new Date(endDate)) {
