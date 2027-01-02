@@ -184,7 +184,12 @@ loadActivity();
 <div className="space-y-2">
 
   {teamMembers.slice(0, 2).map((member) => (
-    <div key={member.id}>
+  <div 
+    key={member.id}
+    className="flex justify-between items-center"
+  >
+
+    <div>
       <p className="font-semibold text-white">
         {member.name}
       </p>
@@ -193,8 +198,16 @@ loadActivity();
         {member.designation || 'Staff'}
       </p>
     </div>
-  ))}
-  {teamMembers.length > 2 && (
+
+    <Button
+      size="sm"
+      onClick={() => navigate(`/work/edit-staff/${member.id}`)}
+    >
+      Edit
+    </Button>
+
+  </div>
+))}  {teamMembers.length > 2 && (
   <p className="text-sm text-blue-100">
     +{teamMembers.length - 2} more
   </p>
