@@ -136,15 +136,7 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
         }
       }
 id="f4a8b1"
-const selectedDateTime = new Date(`${startDate}T${taskTime}`);
 
-const now = new Date();
-
-if (selectedDateTime < now) {
-  alert("⚠️ Task date and time already passed. Please select a future date and time.");
-  setLoading(false);
-  return;
-}
       if (tasksToInsert.length > 0) {
         const { error } = await supabase.from('tasks').insert(tasksToInsert);
         if (error) throw error;
