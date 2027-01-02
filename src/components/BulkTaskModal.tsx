@@ -81,9 +81,9 @@ const filteredTemplates = TASK_TEMPLATES.filter((tpl) => {
       let totalDays = 1;
 
       if (mode === 'single') {
-        totalDays = 1;
-        start = new Date();
-      } else if (mode === 'weekly') {
+  totalDays = 1;
+  start = new Date(startDate);
+} else if (mode === 'weekly') {
         totalDays = 7;
         start = new Date();
       } else if (mode === 'monthly') {
