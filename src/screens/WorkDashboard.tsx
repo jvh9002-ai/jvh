@@ -194,6 +194,11 @@ loadActivity();
       </p>
     </div>
   ))}
+  {teamMembers.length > 2 && (
+  <p className="text-sm text-blue-100">
+    +{teamMembers.length - 2} more
+  </p>
+)}
 
   {teamMembers.length > 2 && (
     <p className="text-sm text-white">
