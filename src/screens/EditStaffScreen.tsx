@@ -64,6 +64,32 @@ export default function EditStaffScreen() {
     navigate('/dashboard');
 
   };
+  const deleteMember = async () => {
+
+  if (!id) return;
+
+  const confirmDelete = window.confirm(
+    `Are you sure you want to delete "${name}"?\n\nThis action cannot be undone.`
+  );
+
+  if (!confirmDelete) return;
+
+  const { error } = await supabase
+    .from('members')
+    .delete()
+    .eq('id', id);
+
+  if (error) {
+    console.log(error);
+    alert('Unable to delete team member.');
+    return;
+  }
+
+  alert('Team member deleted successfully.');
+
+  navigate('/dashboard');
+
+};
 
 
   if (loading) {
