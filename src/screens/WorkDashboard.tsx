@@ -90,29 +90,6 @@ loadActivity();
   }, [activeMember, family, isOwner]);
 
 
-  const handleDeleteMember = async (id: string) => {
-
-  const confirmDelete = window.confirm(
-    "Are you sure you want to delete this team member?"
-  );
-
-  if (!confirmDelete) return;
-
-  const { error } = await supabase
-    .from('members')
-    .delete()
-    .eq('id', id);
-
-  if (error) {
-    console.log(error);
-    return;
-  }
-
-  setTeamMembers(
-    teamMembers.filter((member) => member.id !== id)
-  );
-
-};
 
   return (
     <div className="min-h-screen">
@@ -202,12 +179,7 @@ loadActivity();
 >
   Edit
 </Button>
-    <Button
-  className="bg-red-500 text-white hover:bg-red-400"
-  onClick={() => handleDeleteMember(member.id)}
->
-  Delete
-</Button>
+    
   </div>
 ))} 
 
