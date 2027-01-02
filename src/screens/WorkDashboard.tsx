@@ -199,8 +199,8 @@ loadActivity();
       </p>
     </div>
 
-   <Button
-  className="bg-white text-blue-600"
+  <Button
+  className="bg-white/20 text-white hover:bg-white/30 border border-white/40"
   onClick={() => navigate(`/work/edit-staff/${member.id}`)}
 >
   Edit
