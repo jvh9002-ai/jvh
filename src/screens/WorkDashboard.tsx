@@ -177,10 +177,33 @@ loadActivity();
                   Business Mode
                 </h2>
 
-                <p className="text-sm text-blue-100">
-                  Team members: {staffMembers.length}
-                </p>
-              <Button
+               <p className="text-sm text-blue-100 mb-3">
+  Team members: {teamMembers.length}
+</p>
+
+<div className="space-y-2">
+
+  {teamMembers.slice(0, 2).map((member) => (
+    <div key={member.id}>
+      <p className="font-semibold text-white">
+        {member.name}
+      </p>
+
+      <p className="text-sm text-blue-100">
+        {member.designation || 'Staff'}
+      </p>
+    </div>
+  ))}
+
+  {teamMembers.length > 2 && (
+    <p className="text-sm text-white">
+      +{teamMembers.length - 2} more
+    </p>
+  )}
+
+</div>
+
+<Button
   onClick={() => navigate('/work/add-staff')}
 >
   + Add Staff
