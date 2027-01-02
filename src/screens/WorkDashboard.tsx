@@ -90,32 +90,29 @@ loadActivity();
   }, [activeMember, family, isOwner]);
 
 
-  const completeTask = async (task: Task) => {
+  const handleDeleteMember = async (id: string) => {
 
-    await supabase
-      .from('tasks')
-      .update({
-        status: 'completed',
-        completed_at: new Date().toISOString(),
-        completed_by: activeMember?.id,
-      })
-      .eq('id', task.id);
+  const confirmDelete = window.confirm(
+    "Are you sure you want to delete this team member?"
+  );
 
+  if (!confirmDelete) return;
 
-    setTasks(
-      tasks.map((t) =>
-        t.id === task.id
-          ? {
-              ...t,
-              status: 'completed',
-              completed_at: new Date().toISOString(),
-              completed_by: activeMember?.id || null,
-            }
-          : t
-      )
-    );
-  };
+  const { error } = await supabase
+    .from('members')
+    .delete()
+    .eq('id', id);
 
+  if (error) {
+    console.log(error);
+    return;
+  }
+
+  setTeamMembers(
+    teamMembers.filter((member) => member.id !== id)
+  );
+
+};
 
   return (
     <div className="min-h-screen">
