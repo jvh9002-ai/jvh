@@ -202,12 +202,14 @@ loadActivity();
 >
   Edit
 </Button>
+    <Button
+  className="bg-red-500 text-white hover:bg-red-400"
+  onClick={() => handleDeleteMember(member.id)}
+>
+  Delete
+</Button>
   </div>
-))}  {teamMembers.length > 2 && (
-  <p className="text-sm text-blue-100">
-    +{teamMembers.length - 2} more
-  </p>
-)}
+))} 
 
   {teamMembers.length > 2 && (
     <p className="text-sm text-white">
